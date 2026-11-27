@@ -1,0 +1,68 @@
+{
+  "id": "66af4b60-a4ba-47aa-8fa5-3bad0dd301d5",
+  "name": "loveTrip",
+  "assets": {
+    "images": [
+      {
+        "hash": "199e77677483349d55ca4316a514f0d7a965200b",
+        "path": ".flamo/imports/assets/images/199e77677483349d55ca4316a514f0d7a965200b",
+        "sha256": "b859101124057c827324d3bf538844ad13e181a5f16620f88375b91f6711d8a5",
+        "mime": "image/jpeg"
+      },
+      {
+        "hash": "88dda8fc9b4d89cbcba6cbceed05d37847d00140",
+        "path": ".flamo/imports/assets/images/88dda8fc9b4d89cbcba6cbceed05d37847d00140",
+        "sha256": "116cfccb09cccd16554ad5a0bbe3eaad11fda3f59b630fa4dcca03af9a46d78e",
+        "mime": "image/png"
+      },
+      {
+        "hash": "88f72a4e92ebeda4ae4500f42e7c084f9f1f0fcb",
+        "path": ".flamo/imports/assets/images/88f72a4e92ebeda4ae4500f42e7c084f9f1f0fcb",
+        "sha256": "2410d8f7d37b3a130ff3b58709c28cde2499fe6e44c5b15e72b3e43c58c73b2f",
+        "mime": "image/png"
+      },
+      {
+        "hash": "58b858517cdccda273215e293056afea779089e4",
+        "path": ".flamo/imports/assets/images/58b858517cdccda273215e293056afea779089e4",
+        "sha256": "54221ae45764f7b931718fe0ba1fdbb404d2b4640b1a5d1b299ba9bdb1bd01dc",
+        "mime": "image/png"
+      },
+      {
+        "hash": "bb182b45bf3594d47485081d851a1fa23627eead",
+        "path": ".flamo/imports/assets/images/bb182b45bf3594d47485081d851a1fa23627eead",
+        "sha256": "23c28caa9fd6cd5992e9ced59e9d5114702d50e62f038da24afe677b83db81f4",
+        "mime": "image/png"
+      },
+      {
+        "hash": "7b4ce58fca5f81297e83e922e8660e938d79a7ea",
+        "path": ".flamo/imports/assets/images/7b4ce58fca5f81297e83e922e8660e938d79a7ea",
+        "sha256": "33e52c25879437bf67edf59cfee19c098888b33bd12398adc047b98626b35922",
+        "mime": "image/png"
+      },
+      {
+        "hash": "16aab025eddc5da8e6877735ef38a2b12e903895",
+        "path": ".flamo/imports/assets/images/16aab025eddc5da8e6877735ef38a2b12e903895",
+        "sha256": "7a13be4b95589302b34612b8b0c9c0a8dd9c101c246287f3911b54c6429754e5",
+        "mime": "image/jpeg"
+      },
+      {
+        "hash": "a27f1e89b6e8c05ea1198a3103b5421512d4c3bc",
+        "path": ".flamo/imports/assets/images/a27f1e89b6e8c05ea1198a3103b5421512d4c3bc",
+        "sha256": "9daad2631cafe101f0a0474ffd5ac0a9e803d1f726b21c4707b48d957daa38b8",
+        "mime": "image/png"
+      }
+    ],
+    "videos": [],
+    "fonts": []
+  },
+  "artifactRevision": "artifact-rev-1795740932265-b735de55",
+  "entrypoints": {
+    "artifact": "view/data/artifact.flamo.json"
+  },
+  "source": {
+    "kind": "local-fig",
+    "id": "4cd546fa-7def-4722-af93-b9abf6bfb509",
+    "name": "loveTrip"
+  },
+  "updatedAt": "2026-11-27T00:55:32.264Z"
+}

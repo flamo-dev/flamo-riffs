@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "0.1",
+  "policy": "fail-required-allow-declared-fallback",
+  "artifactRevision": "artifact-rev-1795740932265-b735de55",
+  "fonts": [
+    {
+      "family": "Intel One Mono",
+      "style": "Regular",
+      "postScriptName": "IntelOneMono-Regular",
+      "fallback": [],
+      "required": true,
+      "samples": [
+        "Luke Hemmings"
+      ],
+      "scripts": [
+        "Latin"
+      ]
+    },
+    {
+      "family": "Inter",
+      "style": "Medium",
+      "postScriptName": "Inter-Medium",
+      "fallback": [],
+      "required": true,
+      "samples": [
+        "-2:43",
+        "-2:42",
+        "-2:41",
+        "-2:40",
+        "-2:39",
+        "-2:38",
+        "-2:37",
+        "-2:36",
+        "-2:35",
+        "0:50",
+        "0:51",
+        "0:52",
+        "0:53",
+        "0:54",
+        "0:55",
+        "0:56",
+        "0:57",
+        "0:58"
+      ],
+      "scripts": [
+        "Other"
+      ]
+    },
+    {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "postScriptName": "Inter-SemiBold",
+      "fallback": [],
+      "required": true,
+      "samples": [
+        "Love Trip"
+      ],
+      "scripts": [
+        "Latin"
+      ]
+    },
+    {
+      "family": "Purgatory",
+      "style": "Regular",
+      "postScriptName": "Purgatory-Regular",
+      "fallback": [],
+      "required": true,
+      "samples": [
+        "nasiwho"
+      ],
+      "scripts": [
+        "Latin"
+      ]
+    }
+  ]
+}

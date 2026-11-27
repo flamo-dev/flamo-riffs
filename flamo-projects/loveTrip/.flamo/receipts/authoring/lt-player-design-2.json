@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "flamo.artifact-authoring-receipt",
+  "clientMutationId": "lt-player-design-2",
+  "requestFingerprint": "ddec83313008b5bef394639eece376ebed322af02435ec40080099448cedfe8f",
+  "status": "applied",
+  "projectId": "66af4b60-a4ba-47aa-8fa5-3bad0dd301d5",
+  "artifactRevisionBefore": "33373f2d-179c-4f89-83b7-8ee43f46918c",
+  "artifactRevisionAfter": "artifact-rev-1795740289255-cbab8dcf",
+  "created": {
+    "stopGlyph": "1424823338:1",
+    "transportHit": "1424823338:2"
+  },
+  "affectedNodeIds": [
+    "1424823338:1",
+    "1424823338:2",
+    "1:631",
+    "1:654"
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "create_node",
+      "status": "applied",
+      "nodeId": "1424823338:1",
+      "createdNodeIds": [
+        "1424823338:1"
+      ]
+    },
+    {
+      "index": 1,
+      "op": "mount_node",
+      "status": "applied",
+      "nodeId": "1424823338:1"
+    },
+    {
+      "index": 2,
+      "op": "create_node",
+      "status": "applied",
+      "nodeId": "1424823338:2",
+      "createdNodeIds": [
+        "1424823338:2"
+      ]
+    },
+    {
+      "index": 3,
+      "op": "mount_node",
+      "status": "applied",
+      "nodeId": "1424823338:2"
+    },
+    {
+      "index": 4,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "1424823338:1"
+    },
+    {
+      "index": 5,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "1424823338:2"
+    }
+  ],
+  "resources": [],
+  "warnings": [
+    {
+      "code": "pixel_evidence_unavailable",
+      "message": "Pixel-level visual evidence is unavailable in the structural critic."
+    },
+    {
+      "code": "font_probe_unavailable",
+      "message": "Runtime font availability was not probed."
+    }
+  ],
+  "evidence": {
+    "structural": "passed",
+    "criticScore": 85,
+    "newBlockingIssueCount": 0,
+    "pixel": "unavailable",
+    "fonts": "unavailable",
+    "reload": {
+      "status": "required",
+      "projectId": "66af4b60-a4ba-47aa-8fa5-3bad0dd301d5",
+      "artifactRevision": "artifact-rev-1795740289255-cbab8dcf"
+    }
+  },
+  "createdAt": "2026-11-27T00:44:49.255Z"
+}

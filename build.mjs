@@ -1,10 +1,11 @@
-// Emit only the static files used by the gallery, never the project sources or verification data.
+// Build the public gallery and its portable, editable project downloads.
 import { cp, mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { relocateExport } from './html-examples/relocate-export.mjs';
 import { hostOfflinePage } from './html-examples/host-offline-page.mjs';
 import { buildInteractionExamples, verifyPublishedSources } from './interaction-examples.mjs';
+import { addTrialEntry, buildTrialArchives } from './trial-projects.mjs';
 import { addCoCreateEntry } from './html-examples/co-create-entry.mjs';
 const source = fileURLToPath(new URL('./html-examples/',import.meta.url));
 const out = process.env.RIFFS_BUILD_DIR ? resolve(process.env.RIFFS_BUILD_DIR) : fileURLToPath(new URL('./dist/',import.meta.url));
@@ -111,10 +112,11 @@ for (const [id,title] of hostedWorks) {
   const page = await stat(join(out,id,'index.html')).catch(()=>null);
   if (!page?.isFile() || !page.size) throw Error('Missing staged gallery page: '+id);
   const path = join(out,id,'index.html');
-  await writeFile(path,addCoCreateEntry(await readFile(path,'utf8'),id,title));
+  await writeFile(path,addTrialEntry(addCoCreateEntry(await readFile(path,'utf8'),id,title),id,catalog.examples.find(item=>item.id===id)?.source));
 }
 for (const path of [join(out,'index.html'),join(out,'home/index.html')])
-  await writeFile(path,addCoCreateEntry(await readFile(path,'utf8')));
+  await writeFile(path,addTrialEntry(addCoCreateEntry(await readFile(path,'utf8'))));
+if (process.argv.includes('--release') || process.env.RIFFS_FRAMEWORK_ROOT) await buildTrialArchives(root,out,process.env.RIFFS_RELEASE_COMMIT || 'HEAD');
 await writeFile(join(out,'interaction-library/cases.json'),JSON.stringify(catalog,null,2)+'\n');
 console.log('Built Flamo Riffs: '+out);
 

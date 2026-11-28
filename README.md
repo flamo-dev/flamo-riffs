@@ -39,7 +39,7 @@ Open the [local gallery](http://localhost:8189/). The gallery source is in `html
 node build.mjs
 ```
 
-Publish the contents of `dist/` as the site root. The build preserves the component contracts and points modules and workers to shared assets on the same origin. Project sources and verification files stay in the checkout. The static host must support directory indexes, JavaScript MIME types, HTTPS, and video range requests.
+Publish the contents of `dist/` as the site root. The build preserves the component contracts and points modules and workers to shared assets on the same origin. The gallery links to browser-editable copies of every tracked Flamo project. Release builds package portable archives in `projects/` with Bun and the companion Flamo checkout (`RIFFS_FRAMEWORK_ROOT` overrides its location). The static host must support directory indexes, JavaScript MIME types, HTTPS, and video range requests.
 
 All hosted examples use `/common/flamo-runtime/` and `/common/component-viewport.js`. To upgrade them, install the Flamo shared resources in `html-examples/common/` and update the two version parameters in `html-examples/common/cdn-config.js`. The original MasterWind and Dandelion HTML exports also work offline. Use an empty build directory for a release.
 

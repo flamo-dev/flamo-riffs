@@ -89,46 +89,4 @@ function refreshCopy() {
 language.addEventListener('change', refreshCopy);
 refreshCopy();
 
-// A returning user may enter Riffs before visiting the updated Studio. Restore
-// the old Web login on its owning origin before treating the visitor as a guest.
-const officialOrigin = 'https://flamo.dev';
-let restoration;
-let checkedSession = false;
-function restoreWebSession() {
-  if (restoration) return restoration;
-  restoration = new Promise(resolve => {
-    const frame = document.createElement('iframe');
-    frame.hidden = true;
-    frame.title = 'Flamo language session';
-    frame.referrerPolicy = 'origin';
-    const finish = restored => {
-      window.removeEventListener('message', receive);
-      clearTimeout(timeout);
-      frame.remove();
-      resolve(restored);
-    };
-    const receive = event => {
-      if (event.origin === officialOrigin && event.source === frame.contentWindow &&
-          event.data?.type === 'flamo-language-session') finish(event.data.restored === true);
-    };
-    const timeout = setTimeout(() => finish(false), 6500);
-    window.addEventListener('message', receive);
-    frame.src = officialOrigin + '/language-session.html';
-    document.body.append(frame);
-  });
-  return restoration;
-}
-
-async function galleryRequest(path, init) {
-  const send = () => fetch(officialOrigin + path, { ...init, credentials: 'include' });
-  const response = await send();
-  if (checkedSession || init.method || !response.ok) return response;
-  if ((await response.clone().json()).accountId !== null) {
-    checkedSession = true;
-    return response;
-  }
-  const restored = await restoreWebSession();
-  checkedSession = true;
-  return restored ? send() : response;
-}
-language.start(location.hostname === 'riffs.flamo.dev' ? galleryRequest : undefined);
+language.start();

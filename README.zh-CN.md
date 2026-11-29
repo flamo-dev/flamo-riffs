@@ -4,7 +4,7 @@
 
 用 Flamo，你可以把 Figma 设计稿做成能在浏览器里亲手操作的作品。在 Flamo Studio 里，直接给画好的图层加上行为：用自然语言告诉 AI 你想要什么交互，或用 TypeScript、JavaScript 编写脚本，再打开 Preview 试手感。完成后可以导出为独立 HTML 发给别人，也可以导出为 Web Component，嵌入自己的网页或业务系统。
 
-[体验在线创意集](https://riffs.flamo.dev/) · [试用 Flamo](https://flamo.dev/) · [阅读开发文档](https://flamo.dev/docs/)
+[体验在线创意集](https://flamo.dev/riffs/) · [试用 Flamo](https://flamo.dev/) · [阅读开发文档](https://flamo.dev/docs/)
 
 ## 两分钟认识 Flamo
 
@@ -16,14 +16,14 @@ https://github.com/user-attachments/assets/36ca9a8b-ef2a-48f6-9f97-deb6f1b99d51
 
 ## 动手试试
 
-- **电光轨道。** 移动鼠标，八条蓝光会沿各自的弯轨滑到离指针最近的位置。[体验电光轨道](https://riffs.flamo.dev/electro-wave/)
-- **管道实验室。** 暂停一条管道，让另一条反向流动，或用一组按钮同时控制整个管网。页面里的五个管道组件都由 Flamo 导出。[体验管道实验室](https://riffs.flamo.dev/pipe/)
+- **电光轨道。** 移动鼠标，八条蓝光会沿各自的弯轨滑到离指针最近的位置。[体验电光轨道](https://flamo.dev/riffs/electro-wave/)
+- **管道实验室。** 暂停一条管道，让另一条反向流动，或用一组按钮同时控制整个管网。页面里的五个管道组件都由 Flamo 导出。[体验管道实验室](https://flamo.dev/riffs/pipe/)
 
 创意集支持搜索和视频预览，点击任意卡片就能打开作品体验。
 
 ## 官方交互示例
 
-按手势、组件方法或 Runtime API 在[案例索引](interaction-examples.json)查找作品。`source` 指向实际脚本，`first` 和 `last` 标记相关调用。[线上目录](https://riffs.flamo.dev/interaction-library/cases.json)可以直接打开对应源码行。[Glass Folder 脚本](interaction-examples/glass-folder.ts)演示了悬停、快速反向、两次激活和移出复位时，手势如何与原稿动画交接。[官方交互库](interaction-library/)收录了可复用的行为和接入示例。
+按手势、组件方法或 Runtime API 在[案例索引](interaction-examples.json)查找作品。`source` 指向实际脚本，`first` 和 `last` 标记相关调用。[线上目录](https://flamo.dev/riffs/interaction-library/cases.json)可以直接打开对应源码行。[Glass Folder 脚本](interaction-examples/glass-folder.ts)演示了悬停、快速反向、两次激活和移出复位时，手势如何与原稿动画交接。[官方交互库](interaction-library/)收录了可复用的行为和接入示例。
 
 ## 本地预览
 

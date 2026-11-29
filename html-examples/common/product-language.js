@@ -22,20 +22,15 @@ function guestLanguage() {
 function saveGuest(value) {
   cache(guestKey, value);
   try {
-    const shared = ['flamo.dev', 'riffs.flamo.dev'].includes(location.hostname);
-    document.cookie = guestKey + '=' + value + '; Max-Age=31536000; Path=/; SameSite=Lax' +
-      (shared ? '; Domain=flamo.dev; Secure' : '');
+    document.cookie = guestKey + '=' + value + '; Max-Age=31536000; Path=/; SameSite=Lax';
   } catch {}
 }
 
 function websiteRequest(path, init) {
-  const riffs = location.hostname === 'riffs.flamo.dev';
   const headers = new Headers(init.headers);
-  // Only the Studio origin owns the Web login token. Riffs uses a scoped,
-  // host-only cookie on the API origin and receives only the language record.
-  const token = !riffs && cached('flamo_studio_token');
+  const token = cached('flamo_studio_token');
   if (token) headers.set('Authorization', 'Bearer ' + token);
-  return fetch((riffs ? 'https://flamo.dev' : '') + path, { ...init, headers, credentials: 'include' });
+  return fetch(path, { ...init, headers, credentials: 'same-origin' });
 }
 
 class ProductLanguage extends EventTarget {

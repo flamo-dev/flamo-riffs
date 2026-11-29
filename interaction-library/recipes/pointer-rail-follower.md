@@ -30,4 +30,4 @@ ctx.dispose(follower.release);
 
 The drawing adapter receives two normalized local arc lengths. In Electro Wave it maps them onto the existing tapered stroke's diagonal gradient, hides the authored moving lights during pointer control, and restores the solid stroke and lights when playback takes over. For a path-trim renderer, the same fractions can drive its trim interval directly. The follower measures nearest points in world space, including on mirrored or nonuniformly scaled tracks.
 
-[Play Electro Wave](https://riffs.flamo.dev/electro-wave/) · [Read the artwork-specific paint and playback adapter](../../flamo-projects/electroWave/src/pointer-wave.ts)
+[Play Electro Wave](https://flamo.dev/riffs/electro-wave/) · [Read the artwork-specific paint and playback adapter](../../flamo-projects/electroWave/src/pointer-wave.ts)

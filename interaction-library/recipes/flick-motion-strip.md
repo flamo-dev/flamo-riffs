@@ -43,6 +43,6 @@ Replace `1:75` with your moving layer's horizontal translation track. Use the st
 
 The standalone import above is also exported from `@flamo/interaction-library/base` in version 0.25.0. For Studio installations with an older built-in library, copy `package/src/base/flick-motion-strip.ts` from this release archive into the project's `src/.flamo/interaction-library/base/` directory before building.
 
-[Play SoftScrollX](https://riffs.flamo.dev/soft-scroll-x/) · [Original project script](../../flamo-projects/softScrollX/src/scroll-x.ts)
+[Play SoftScrollX](https://flamo.dev/riffs/soft-scroll-x/) · [Original project script](../../flamo-projects/softScrollX/src/scroll-x.ts)
 
 Nastaran Jamali created the original Figma design. The horizontal drag interaction was added using Flamo and Codex.

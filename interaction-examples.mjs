@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 
-const origin = 'https://riffs.flamo.dev';
+const origin = 'https://flamo.dev/riffs';
 
 export async function buildInteractionExamples(root, revision = 'main') {
   if (revision !== 'main' && !/^[a-f0-9]{40}$/.test(revision)) throw Error('Invalid Riffs commit');

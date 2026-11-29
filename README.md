@@ -4,7 +4,7 @@
 
 Flamo turns Figma designs into interactive works you can share on the web. In Flamo Studio, you can attach behavior directly to the layers you drew. Describe the interaction to AI, or write it in TypeScript or JavaScript, then try it in Preview. Export the result as a standalone HTML file to share, or as a Web Component to embed in your app.
 
-[Explore the live gallery](https://riffs.flamo.dev/) · [Try Flamo](https://flamo.dev/) · [Developer docs](https://flamo.dev/docs/)
+[Explore the live gallery](https://flamo.dev/riffs/) · [Try Flamo](https://flamo.dev/) · [Developer docs](https://flamo.dev/docs/)
 
 ## Watch Flamo in action
 
@@ -16,14 +16,14 @@ https://github.com/user-attachments/assets/2c9c2464-ecfd-4ced-b10f-702c052ae72c
 
 ## Try an interaction
 
-- **Electro Wave.** Move your pointer across the canvas. Eight blue lights glide to the closest point on their own tracks. [Try Electro Wave](https://riffs.flamo.dev/electro-wave/)
-- **Pipe Lab.** Pause one pipe, reverse another, or control the whole network at once. The page uses five Web Components exported from Flamo. [Try Pipe Lab](https://riffs.flamo.dev/pipe/)
+- **Electro Wave.** Move your pointer across the canvas. Eight blue lights glide to the closest point on their own tracks. [Try Electro Wave](https://flamo.dev/riffs/electro-wave/)
+- **Pipe Lab.** Pause one pipe, reverse another, or control the whole network at once. The page uses five Web Components exported from Flamo. [Try Pipe Lab](https://flamo.dev/riffs/pipe/)
 
 The gallery has searchable previews. Open any card to try the work yourself.
 
 ## Official interaction examples
 
-Search the [case index](interaction-examples.json) by gesture, component method, or Runtime API. Each entry’s `source` points to the script, and `first` and `last` mark the relevant lines. The [live catalog](https://riffs.flamo.dev/interaction-library/cases.json) links directly to those lines on GitHub. The [Glass Folder script](interaction-examples/glass-folder.ts) shows how hovering, two quick clicks, and leaving the folder interact with the original animation. The [official interaction library](interaction-library/) contains reusable behaviors and integration recipes.
+Search the [case index](interaction-examples.json) by gesture, component method, or Runtime API. Each entry’s `source` points to the script, and `first` and `last` mark the relevant lines. The [live catalog](https://flamo.dev/riffs/interaction-library/cases.json) links directly to those lines on GitHub. The [Glass Folder script](interaction-examples/glass-folder.ts) shows how hovering, two quick clicks, and leaving the folder interact with the original animation. The [official interaction library](interaction-library/) contains reusable behaviors and integration recipes.
 
 ## Preview locally
 

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { relocateExport } from './html-examples/relocate-export.mjs';
 import { hostOfflinePage } from './html-examples/host-offline-page.mjs';
 import { buildInteractionExamples, verifyPublishedSources } from './interaction-examples.mjs';
-import { addTrialEntry, buildTrialArchives } from './trial-projects.mjs';
+import { addTrialEntry, buildProjectList, buildTrialArchives } from './trial-projects.mjs';
 import { addCoCreateEntry } from './html-examples/co-create-entry.mjs';
 const source = fileURLToPath(new URL('./html-examples/',import.meta.url));
 const out = process.env.RIFFS_BUILD_DIR ? resolve(process.env.RIFFS_BUILD_DIR) : fileURLToPath(new URL('./dist/',import.meta.url));
@@ -116,7 +116,35 @@ for (const [id,title] of hostedWorks) {
 }
 for (const path of [join(out,'index.html'),join(out,'home/index.html')])
   await writeFile(path,addTrialEntry(addCoCreateEntry(await readFile(path,'utf8'))));
+await buildProjectList(root, out);
 if (process.argv.includes('--release') || process.env.RIFFS_FRAMEWORK_ROOT) await buildTrialArchives(root,out,process.env.RIFFS_RELEASE_COMMIT || 'HEAD');
 await writeFile(join(out,'interaction-library/cases.json'),JSON.stringify(catalog,null,2)+'\n');
+// Rebase host-owned URLs after materializing standalone exports. Leave embedded project bytes intact.
+const directories = (await readdir(out, {withFileTypes:true})).filter(entry => entry.isDirectory() && entry.name !== 'projects').map(entry => entry.name);
+const localPath = new RegExp("([\"'`(=])/(" + directories.join('|') + "|favicon[.]ico)(?=[/\"'`?#)])", 'g');
+async function mountGallery(directory) {
+  for (const item of await readdir(directory, {withFileTypes:true})) {
+    const file = join(directory,item.name);
+    if (item.isDirectory()) {
+      if (!['flamo-runtime','assets','resources','flamo-projects','projects'].includes(item.name)) await mountGallery(file);
+      continue;
+    }
+    if (!/\.(?:html|js|css|json)$/.test(item.name)) continue;
+    const original = await readFile(file,'utf8');
+    const rebase = text => text.replaceAll('https://riffs.flamo.dev','https://flamo.dev/riffs')
+      .replace(localPath, '$1/riffs/$2').replaceAll('href="/"', 'href="/riffs/"');
+    // Single-file exports carry compressed bytes in inert script elements.
+    let mounted = item.name.endsWith('.html') && original.includes('application/octet-stream')
+      ? original.split(/(<script\b[^>]*type=["']application\/octet-stream["'][^>]*>[\s\S]*?<\/script>)/gi)
+        .map((part,index)=>index%2 ? part : rebase(part)).join('')
+      : rebase(original);
+    if (item.name.endsWith('.html') && !mounted.includes('src="/account-nav.js"')) {
+      mounted = mounted.replace('</title>', '</title><script type="module" src="/account-nav.js"></script>');
+      if (!mounted.includes('data-riffs-header')) mounted = mounted.replace('<riffs-language-picker', '<flamo-account-nav></flamo-account-nav><riffs-language-picker');
+    }
+    if (mounted !== original) await writeFile(file,mounted);
+  }
+}
+await mountGallery(out);
 console.log('Built Flamo Riffs: '+out);
 

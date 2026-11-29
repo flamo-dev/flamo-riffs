@@ -2,7 +2,7 @@
 
 Use `bindMotionFolder` on the frame that owns the Figma Motion timeline. The hit area stays in place while the item layers move. Choose two ordered moving intervals on the timeline for the lift and spread. The helper skips the hold between them and reverses from the current playhead on pointer leave.
 
-The [Glass Folder demo](https://riffs.flamo.dev/glass-folder/) uses Nastaran Jamali’s Figma design. The mouse interaction was added using WorkBuddy, DeepSeek and Flamo. Its project-specific bindings are shown below.
+The [Glass Folder demo](https://flamo.dev/riffs/glass-folder/) uses Nastaran Jamali’s Figma design. The mouse interaction was added using WorkBuddy, DeepSeek and Flamo. Its project-specific bindings are shown below.
 
 ```ts
 import { defineNodeScript } from '/vendor/flamo-runtime/index.es.js';

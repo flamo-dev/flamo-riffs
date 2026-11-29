@@ -29,6 +29,6 @@ ctx.dispose(scrubber.dispose);
 
 For horizontal motion choose `axis: 'x'` and pass `delta.x`. Drag consumes total displacement from pointer-down. Optional `scrubber.wheel(delta)` consumes one local wheel delta at a time. The SoftScrollY adapter leaves pinch and Ctrl-wheel available for zoom. Native playback cancels a drag or coast. The next gesture samples the visible frame time.
 
-[Play SoftScrollY](https://riffs.flamo.dev/soft-scroll-y/) · [SoftScrollY event bindings](../../flamo-projects/softScrollY/src/scroll-y.ts)
+[Play SoftScrollY](https://flamo.dev/riffs/soft-scroll-y/) · [SoftScrollY event bindings](../../flamo-projects/softScrollY/src/scroll-y.ts)
 
 Original Figma design by Nastaran Jamali. The SoftScrollY drag interaction was added using Flamo and Codex.

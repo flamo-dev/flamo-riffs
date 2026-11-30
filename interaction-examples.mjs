@@ -2,6 +2,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
+import { trialProjectHref } from './trial-projects.mjs';
 
 const origin = 'https://flamo.dev/riffs';
 
@@ -13,7 +14,8 @@ export async function buildInteractionExamples(root, revision = 'main') {
   const seen = new Set();
   for (const [, attributes, body] of home.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)) {
     if (!classNames(attributes).includes('entry')) continue;
-    const links = [...body.matchAll(/<a\b([^>]+)>/gi)].filter(([, a]) => classNames(a).includes('entry-link'));
+    const anchors = [...body.matchAll(/<a\b([^>]+)>/gi)];
+    const links = anchors.filter(([, a]) => classNames(a).includes('entry-link'));
     const href = links.length === 1 && attribute(links[0][1], 'href');
     const id = href && /^\/([a-z0-9-]+)\/$/.exec(href)?.[1];
     if (!id || seen.has(id) || !Object.hasOwn(specs,id)) throw Error('Missing or ambiguous interaction example for gallery card '+href);
@@ -23,6 +25,9 @@ export async function buildInteractionExamples(root, revision = 'main') {
         !Array.isArray(api) || !api.length || !api.every(value=>typeof value==='string' && value.trim()) ||
         !/^(?:flamo-projects\/[\w-]+\/src\/|html-examples\/[\w-]+\/)[\w./-]+\.(?:ts|js)$/.test(source) || source.split('/').includes('..'))
       throw Error('Invalid interaction example for '+id);
+    const trials = anchors.filter(([, a]) => classNames(a).includes('entry-trial'));
+    if (trials.length !== 1 || attribute(trials[0][1], 'href') !== trialProjectHref(id, source))
+      throw Error('Missing or incorrect Studio trial link for '+id);
     const file = await realpath(resolve(root, source));
     const resolved = relative(await realpath(root), file);
     if (isAbsolute(resolved) || resolved.split(sep).join('/') !== source) throw Error('Unexpected example source '+source);

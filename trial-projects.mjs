@@ -3,12 +3,15 @@ import { mkdtemp, mkdir, readdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-export function addTrialEntry(html, id, source) {
+export function trialProjectHref(id, source) {
   const project = source?.match(/^flamo-projects\/([\w-]+)\//)?.[1] || id;
-  const href = project ? '/studio/?riff=' + encodeURIComponent(project) : '/riffs/projects/';
-  const anchor=id?'<a class="flamo-co-trigger" data-co-create="work"':'<a class="hero-newsletter"';
-  if (!html.includes(anchor)) throw Error('Missing trial entry placement: '+(id||'gallery'));
-  const link='<a class="'+(id?'flamo-co-trigger':'hero-newsletter')+'" href="'+href+'" data-zh="'+(id?'试改此工程':'试改开源工程')+'">'+(id?'Edit a copy':'Edit an open project')+'</a> ';
+  return '/studio/?riff=' + encodeURIComponent(project);
+}
+
+export function addTrialEntry(html, id, source) {
+  const anchor = '<a class="flamo-co-trigger" data-co-create="work"';
+  if (!html.includes(anchor)) throw Error('Missing trial entry placement: '+id);
+  const link = '<a class="flamo-co-trigger" href="'+trialProjectHref(id, source)+'" data-zh="试改此工程">Edit a copy</a> ';
   return html.replace(anchor,link+anchor);
 }
 

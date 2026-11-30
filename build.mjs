@@ -115,7 +115,7 @@ for (const [id,title] of hostedWorks) {
   await writeFile(path,addTrialEntry(addCoCreateEntry(await readFile(path,'utf8'),id,title),id,catalog.examples.find(item=>item.id===id)?.source));
 }
 for (const path of [join(out,'index.html'),join(out,'home/index.html')])
-  await writeFile(path,addTrialEntry(addCoCreateEntry(await readFile(path,'utf8'))));
+  await writeFile(path,addCoCreateEntry(await readFile(path,'utf8')));
 await buildProjectList(root, out);
 if (process.argv.includes('--release') || process.env.RIFFS_FRAMEWORK_ROOT) await buildTrialArchives(root,out,process.env.RIFFS_RELEASE_COMMIT || 'HEAD');
 await writeFile(join(out,'interaction-library/cases.json'),JSON.stringify(catalog,null,2)+'\n');

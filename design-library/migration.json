@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "flamo.templates.login-flamo-studio",
+      "version": "0.1.2",
+      "action": "use-template",
+      "review": "Confirm the included image can be redistributed."
+    },
+    {
+      "id": "flamo.button.button.11-889",
+      "version": "0.1.0",
+      "action": "insert-component",
+      "exportName": "Button",
+      "review": "Confirm the source project's redistribution terms."
+    }
+  ]
+}

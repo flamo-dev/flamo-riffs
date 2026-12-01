@@ -42,10 +42,10 @@ export async function buildInteractionExamples(root, revision = 'main') {
   return {schemaVersion:1,revision,examples:result};
 }
 
-export async function verifyPublishedSources(root, catalog) {
+export async function verifyPublishedSources(root, catalog, additionalSources = []) {
   if (catalog.revision === 'main') throw Error('Use an immutable RIFFS_RELEASE_COMMIT to verify public sources');
   const base = 'https://raw.githubusercontent.com/flamo-dev/flamo-riffs/'+catalog.revision+'/';
-  const sources = new Set(['html-examples/home/index.html','interaction-examples.json',...catalog.examples.map(item=>item.source)]);
+  const sources = new Set(['html-examples/home/index.html','interaction-examples.json',...catalog.examples.map(item=>item.source),...additionalSources]);
   await Promise.all([...sources].map(async source => {
     const response = await fetch(base+source,{signal:AbortSignal.timeout(30000)});
     if (!response.ok) throw Error('GitHub source unavailable: '+source+' ('+response.status+')');

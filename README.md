@@ -25,6 +25,12 @@ The gallery has searchable previews. Open any card to try the work yourself.
 
 Search the [case index](interaction-examples.json) by gesture, component method, or Runtime API. Each entry’s `source` points to the script, and `first` and `last` mark the relevant lines. The [live catalog](https://flamo.dev/riffs/interaction-library/cases.json) links directly to those lines on GitHub. The [Glass Folder script](interaction-examples/glass-folder.ts) shows how hovering, two quick clicks, and leaving the folder interact with the original animation. The [official interaction library](interaction-library/) contains reusable behaviors and integration recipes.
 
+## Official asset library
+
+Visual templates and components live in `design-library/`, reusable motion in `motion-library/`, and published behaviors and recipes in `interaction-library/`. Case pages link to their associated assets. Run `node build.mjs` and serve the output to browse `library/index.html`. Clients use `library/catalog.json` to find an exact version.
+
+Use `node official-library.mjs <output-directory>` for the machine catalog alone. Record each new downloadable version and its digest in `official-library/versions.json`. Use a separate output directory when supplying a local registry for migration review.
+
 ## Preview locally
 
 ```sh

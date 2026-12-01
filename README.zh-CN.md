@@ -25,6 +25,12 @@ https://github.com/user-attachments/assets/36ca9a8b-ef2a-48f6-9f97-deb6f1b99d51
 
 按手势、组件方法或 Runtime API 在[案例索引](interaction-examples.json)查找作品。`source` 指向实际脚本，`first` 和 `last` 标记相关调用。[线上目录](https://flamo.dev/riffs/interaction-library/cases.json)可以直接打开对应源码行。[Glass Folder 脚本](interaction-examples/glass-folder.ts)演示了悬停、快速反向、两次激活和移出复位时，手势如何与原稿动画交接。[官方交互库](interaction-library/)收录了可复用的行为和接入示例。
 
+## 官方资产库
+
+视觉模板与组件来自 `design-library/`，可绑定到其他图层的动作来自 `motion-library/`，交互行为沿用 `interaction-library/` 的发布包与配方。案例页可以按作品筛选关联资产。运行 `node build.mjs` 后，从构建目录的 `library/index.html` 浏览，用 `library/catalog.json` 按精确版本集成。
+
+需要单独构建目录时运行 `node official-library.mjs <输出目录>`。发布者在 `official-library/versions.json` 追加新资源版本和内容摘要。为迁移演练传入的本地资源注册表仅用于独立测试输出。
+
 ## 本地预览
 
 ```sh

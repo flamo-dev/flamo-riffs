@@ -6,3 +6,4 @@ html-examples/softScrollX/index.html binary
 html-examples/loveTrip/index.html binary
 # Keep the published viewport bytes identical to the shared resource package.
 html-examples/common/component-viewport.js text eol=crlf
+motion-library/**/*.js text eol=lf

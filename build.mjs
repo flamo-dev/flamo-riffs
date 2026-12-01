@@ -2,17 +2,24 @@
 import { cp, mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { relocateExport } from './html-examples/relocate-export.mjs';
 import { hostOfflinePage } from './html-examples/host-offline-page.mjs';
 import { buildInteractionExamples, verifyPublishedSources } from './interaction-examples.mjs';
 import { addTrialEntry, buildProjectList, buildTrialArchives } from './trial-projects.mjs';
 import { addCoCreateEntry } from './html-examples/co-create-entry.mjs';
+import { buildOfficialLibrary } from './official-library.mjs';
 const source = fileURLToPath(new URL('./html-examples/',import.meta.url));
 const out = process.env.RIFFS_BUILD_DIR ? resolve(process.env.RIFFS_BUILD_DIR) : fileURLToPath(new URL('./dist/',import.meta.url));
 const root = dirname(resolve(source));
 if (process.argv.includes('--release') && !process.env.RIFFS_RELEASE_COMMIT) throw Error('Set RIFFS_RELEASE_COMMIT to the published GitHub commit');
 const catalog = await buildInteractionExamples(root,process.env.RIFFS_RELEASE_COMMIT);
-if (process.env.RIFFS_RELEASE_COMMIT) await verifyPublishedSources(root,catalog);
+if (process.env.RIFFS_RELEASE_COMMIT) {
+  const sources = execFileSync('git', ['ls-files','-co','--exclude-standard','-z','--','design-library',
+    'motion-library','official-library','official-library.mjs','interaction-library/catalog/interactions.index.json','build.mjs'],
+    {cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+  await verifyPublishedSources(root, catalog, sources);
+}
 async function copy(path, dest = path) {
   await mkdir(dirname(join(out,dest)),{recursive:true});
   await cp(join(source,path),join(out,dest),{recursive:true});
@@ -146,5 +153,19 @@ async function mountGallery(directory) {
   }
 }
 await mountGallery(out);
+const library = await buildOfficialLibrary(join(out, 'library'), { revision: catalog.revision });
+for (const file of ['index.html', 'browse.js']) {
+  await cp(join(root, 'official-library', file), join(out, 'library', file));
+}
+const assetLink = href => '<a class="flamo-co-trigger" href="' + href + '" data-zh="官方资产库">Official assets</a> ';
+for (const file of ['index.html', 'home/index.html']) {
+  const target = join(out, file);
+  const html = await readFile(target, 'utf8');
+  await writeFile(target, html.replace('<a class="flamo-co-trigger"', assetLink('/riffs/library/') + '<a class="flamo-co-trigger"'));
+}
+for (const id of new Set(library.assets.flatMap(asset => asset.cases))) {
+  const target = join(out, id, 'index.html'), html = await readFile(target, 'utf8');
+  await writeFile(target, html.replace('<a class="flamo-co-trigger"', assetLink('/riffs/library/?case=' + encodeURIComponent(id)) + '<a class="flamo-co-trigger"'));
+}
 console.log('Built Flamo Riffs: '+out);
 

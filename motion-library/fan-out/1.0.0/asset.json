@@ -1,0 +1,36 @@
+{
+  "assetType": "motion",
+  "id": "fan-out",
+  "version": "1.0.0",
+  "ref": "flamo://motions/fan-out@1.0.0",
+  "name": "Fan out",
+  "summary": "Fly layers from their current poses and fade them. 从当前姿态向外飞散并淡出。",
+  "tags": [
+    "fan out",
+    "flyout",
+    "飞散",
+    "淡出",
+    "卡片",
+    "照片"
+  ],
+  "roles": [
+    "items[]"
+  ],
+  "capabilities": [
+    "ctx.node",
+    "ctx.probe",
+    "ctx.onUpdate"
+  ],
+  "cases": [
+    "glass-folder"
+  ],
+  "author": "Flamo",
+  "attribution": "Flamo scripted flyout from Glass Folder. Original folder artwork by Nastaran Jamali is not included.",
+  "action": "bind-motion",
+  "entry": "fan-out.js",
+  "parameters": {
+    "items": "Array of {id, dx, dy} in parent coordinates",
+    "durationMs": 460
+  },
+  "cleanup": "Call the returned reset function before replay and on dispose."
+}

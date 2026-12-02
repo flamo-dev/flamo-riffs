@@ -2,7 +2,8 @@ import { bindCopy } from './riffs-language.js';
 
 // Shared landmarks for all Riffs pages. Relative links follow the hosting origin.
 const brand = '<img src="/common/logo.png" width="29" height="29" alt=""><b>flamo</b>';
-document.querySelector('[data-riffs-header]').innerHTML = `
+const standaloneHeader = document.querySelector('[data-riffs-header]');
+if (standaloneHeader) standaloneHeader.innerHTML = `
   <a class="riffs-skip" href="#main" data-zh="跳到主要内容">Skip to main content</a>
   <nav class="riffs-wrap riffs-nav" aria-label="Main navigation" data-zh-aria-label="主导航">
     <a class="riffs-brand" href="/" aria-label="Flamo Riffs home" data-zh-aria-label="Flamo 创意首页">${brand}<i>/</i><span>Riffs</span></a>
@@ -21,5 +22,5 @@ document.querySelector('[data-riffs-footer]').innerHTML = `
     <small>Copyright (c) 2025-present <a href="mailto:support@flamo.dev">support@flamo.dev</a></small>
     <a href="https://flamo.dev/" data-zh="Flamo 官网 ↗">Flamo website ↗</a></div>`;
 
-bindCopy(document.querySelector('[data-riffs-header]'));
+if (standaloneHeader) bindCopy(standaloneHeader);
 bindCopy(document.querySelector('[data-riffs-footer]'));

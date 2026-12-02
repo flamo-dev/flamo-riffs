@@ -167,5 +167,16 @@ for (const id of new Set(library.assets.flatMap(asset => asset.cases))) {
   const target = join(out, id, 'index.html'), html = await readFile(target, 'utf8');
   await writeFile(target, html.replace('<a class="flamo-co-trigger"', assetLink('/riffs/library/?case=' + encodeURIComponent(id)) + '<a class="flamo-co-trigger"'));
 }
+// The official site supplies its live navigation around these static page sections.
+for (const page of ['home', 'pipe']) {
+  const html = await readFile(join(out, page, 'index.html'), 'utf8');
+  const parts = html.match(/<head>([\s\S]*?)<\/head>\s*<body>([\s\S]*?)<header data-riffs-header>[\s\S]*?<\/header>([\s\S]*?)<\/body>/i);
+  if (!parts) throw Error('Missing Riffs page landmarks in ' + page);
+  const [, head, beforeHeader, content] = parts;
+  const base = page === 'pipe' ? '/riffs/pipe/' : '/riffs/';
+  await writeFile(join(out, page, 'head.inc'), '<base href="' + base + '">' + head);
+  await writeFile(join(out, page, 'before-header.inc'), beforeHeader);
+  await writeFile(join(out, page, 'content.inc'), content);
+}
 console.log('Built Flamo Riffs: '+out);
 

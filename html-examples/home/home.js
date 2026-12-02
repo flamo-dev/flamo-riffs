@@ -56,7 +56,10 @@ form.addEventListener('submit', e => { e.preventDefault(); filter(); });
 input.addEventListener('input', () => filter());
 empty.querySelector('button').addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey &&
+      !document.querySelector('dialog[open]') && !e.target.closest('input, textarea, [contenteditable="true"]')) {
+    e.preventDefault(); input.focus();
+  }
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted) restore();

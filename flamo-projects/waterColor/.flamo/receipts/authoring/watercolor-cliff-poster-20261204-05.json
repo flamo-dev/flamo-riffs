@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "flamo.artifact-authoring-receipt",
+  "clientMutationId": "watercolor-cliff-poster-20261204-05",
+  "requestFingerprint": "8141c0746d3d7a30bda6229672fbf7135ca40731e0ef4a31b8372da481f69d13",
+  "status": "applied",
+  "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+  "artifactRevisionBefore": "artifact-rev-1796302997807-6dd47195",
+  "artifactRevisionAfter": "artifact-rev-1796331104576-5b8658af",
+  "created": {},
+  "createdAssetIds": {
+    "cliffCover": "cabf715d6fdfc9f66f5ddb85a90005b9bec6add795802368221abe79b40f645b"
+  },
+  "affectedNodeIds": [
+    "1626824564:1"
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "register_asset",
+      "status": "applied",
+      "assetId": "cabf715d6fdfc9f66f5ddb85a90005b9bec6add795802368221abe79b40f645b"
+    },
+    {
+      "index": 1,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "1626824564:1"
+    }
+  ],
+  "resources": [],
+  "resourcePreflight": {
+    "status": "passed",
+    "assets": 1,
+    "svg": 0,
+    "fonts": 0,
+    "bytes": 989438,
+    "runtimeFontRasterVerification": "not-required"
+  },
+  "warnings": [
+    {
+      "code": "pixel_evidence_unavailable",
+      "message": "Pixel-level visual evidence is unavailable in the structural critic."
+    },
+    {
+      "code": "font_probe_unavailable",
+      "message": "Runtime font availability was not probed."
+    }
+  ],
+  "evidence": {
+    "structural": "passed",
+    "criticScore": 100,
+    "newBlockingIssueCount": 0,
+    "pixel": "unavailable",
+    "fonts": "unavailable",
+    "reload": {
+      "status": "required",
+      "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+      "artifactRevision": "artifact-rev-1796331104576-5b8658af"
+    }
+  },
+  "createdAt": "2026-12-03T20:51:44.575Z"
+}

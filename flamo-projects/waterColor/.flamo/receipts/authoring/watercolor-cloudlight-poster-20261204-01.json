@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "flamo.artifact-authoring-receipt",
+  "clientMutationId": "watercolor-cloudlight-poster-20261204-01",
+  "requestFingerprint": "f2837be5c1a9688e28dcda90efb3417051d603714b9616d2ea2af9a19311c59c",
+  "status": "applied",
+  "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+  "artifactRevisionBefore": "artifact-rev-1796335425693-31f7bbaf",
+  "artifactRevisionAfter": "artifact-rev-1796336073814-889cc033",
+  "created": {},
+  "createdAssetIds": {
+    "cloudlightCover": "83dd901f211db1f00b83fff63884131765567e5b0fe2cca7343f3d1cdc9f7254"
+  },
+  "affectedNodeIds": [
+    "1626824564:1"
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "register_asset",
+      "status": "applied",
+      "assetId": "83dd901f211db1f00b83fff63884131765567e5b0fe2cca7343f3d1cdc9f7254"
+    },
+    {
+      "index": 1,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "1626824564:1"
+    }
+  ],
+  "resources": [],
+  "resourcePreflight": {
+    "status": "passed",
+    "assets": 1,
+    "svg": 0,
+    "fonts": 0,
+    "bytes": 3108188,
+    "runtimeFontRasterVerification": "not-required"
+  },
+  "warnings": [
+    {
+      "code": "pixel_evidence_unavailable",
+      "message": "Pixel-level visual evidence is unavailable in the structural critic."
+    },
+    {
+      "code": "font_probe_unavailable",
+      "message": "Runtime font availability was not probed."
+    }
+  ],
+  "evidence": {
+    "structural": "passed",
+    "criticScore": 100,
+    "newBlockingIssueCount": 0,
+    "pixel": "unavailable",
+    "fonts": "unavailable",
+    "reload": {
+      "status": "required",
+      "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+      "artifactRevision": "artifact-rev-1796336073814-889cc033"
+    }
+  },
+  "createdAt": "2026-12-03T22:14:33.813Z"
+}

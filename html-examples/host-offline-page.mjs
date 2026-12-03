@@ -1,6 +1,7 @@
 import { runtimePath, viewportPath } from './common/cdn-config.js';
 
 const titles = {
+  watercolor: '<title data-zh="蒲公英渡口">Watercolor Flight</title>',
   'love-trip': '<title data-zh="Love Trip · 唱片播放器">Love Trip</title>',
   'soft-scroll-x': '<title data-zh="SoftScrollX · 横向影集">SoftScrollX</title>',
   'soft-scroll-y': '<title data-zh="SoftScrollY · 拖动影集">SoftScrollY</title>',

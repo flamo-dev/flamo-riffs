@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "flamo.artifact-authoring-receipt",
+  "clientMutationId": "watercolor-hd-stage-20261204-01",
+  "requestFingerprint": "20b4a32a7a986f9f8f9610064be4c94222aaff234448c6579fd36f5d16ed3a03",
+  "status": "applied",
+  "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+  "artifactRevisionBefore": "artifact-rev-1796331104576-5b8658af",
+  "artifactRevisionAfter": "artifact-rev-1796335271225-1edf2d52",
+  "created": {},
+  "affectedNodeIds": [
+    "1626824564:1",
+    "702312556:1"
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "702312556:1"
+    },
+    {
+      "index": 1,
+      "op": "patch_node",
+      "status": "applied",
+      "nodeId": "1626824564:1"
+    }
+  ],
+  "resources": [],
+  "warnings": [
+    {
+      "code": "pixel_evidence_unavailable",
+      "message": "Pixel-level visual evidence is unavailable in the structural critic."
+    },
+    {
+      "code": "font_probe_unavailable",
+      "message": "Runtime font availability was not probed."
+    }
+  ],
+  "evidence": {
+    "structural": "passed",
+    "criticScore": 100,
+    "newBlockingIssueCount": 0,
+    "pixel": "unavailable",
+    "fonts": "unavailable",
+    "reload": {
+      "status": "required",
+      "projectId": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+      "artifactRevision": "artifact-rev-1796335271225-1edf2d52"
+    }
+  },
+  "createdAt": "2026-12-03T22:01:11.224Z"
+}

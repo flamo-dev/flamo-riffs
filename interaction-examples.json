@@ -1,4 +1,12 @@
 {
+  "watercolor": {
+    "title": "Watercolor Flight",
+    "usage": "场景灵感来自 Kevin Wang（@kevinverse）的蒲公英飞行短片。用 Flamo 和 Codex 制作三维水彩渡口。轻点草地时，把指针换算成场景坐标，让狐狸走向落点；拖动则环视。",
+    "api": ["pointerup", "getBoundingClientRect", "ctx.camera.screenToWorld", "visit.goTo"],
+    "source": "flamo-projects/waterColor/src/flight.ts",
+    "first": "function release(e:PointerEvent){const p=points.get(e.pointerId);if(!p)return;",
+    "last": "visit.goTo(point.x/width,point.y/height,width/height);"
+  },
   "love-trip": {
     "title": "Love Trip",
     "usage": "原版 Figma 设计稿由 Nastaran Jamali 创作。在此基础上，用 Flamo 和 Codex 实现真正的播放交互。按中央键播放 15 秒音乐，唱片与音柱沿原稿轨迹运动，再按停止归零。",

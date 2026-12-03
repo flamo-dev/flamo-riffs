@@ -1,0 +1,125 @@
+{
+  "id": "3d39501a-d5bb-48c6-bbd7-a635e49feb5f",
+  "name": "waterColor",
+  "assets": {
+    "images": [
+      {
+        "assetId": "19e3036c69f4f69ae788cd29376d83e92d470310c28d78805c6b5c450645ba14",
+        "kind": "image",
+        "format": "png",
+        "hash": "19e3036c69f4f69ae788cd29376d83e92d470310c28d78805c6b5c450645ba14",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "d3eaaab3056356a4eeff0452c253b4977253f082"
+        },
+        "path": ".flamo/imports/assets/19e3036c69f4f69ae788cd29376d83e92d470310c28d78805c6b5c450645ba14.png",
+        "mimeType": "image/png",
+        "byteLength": 1230681,
+        "naturalSize": {
+          "width": 540,
+          "height": 960
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/watercolor-cover.png",
+          "fileName": "watercolor-cover.png"
+        }
+      },
+      {
+        "assetId": "914bb178cd9dd53e64f5df2c6392ef0b60195cc777df6907488e285302162fee",
+        "kind": "image",
+        "format": "png",
+        "hash": "914bb178cd9dd53e64f5df2c6392ef0b60195cc777df6907488e285302162fee",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "ae749a5a423f519a8744899e01cdc7d3bc4b7734"
+        },
+        "path": ".flamo/imports/assets/914bb178cd9dd53e64f5df2c6392ef0b60195cc777df6907488e285302162fee.png",
+        "mimeType": "image/png",
+        "byteLength": 924905,
+        "naturalSize": {
+          "width": 960,
+          "height": 640
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/watercolor-world-cover.png",
+          "fileName": "watercolor-world-cover.png"
+        }
+      },
+      {
+        "assetId": "cabf715d6fdfc9f66f5ddb85a90005b9bec6add795802368221abe79b40f645b",
+        "kind": "image",
+        "format": "png",
+        "hash": "cabf715d6fdfc9f66f5ddb85a90005b9bec6add795802368221abe79b40f645b",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "895b7d5995720a45a59c40d5c398041b7131bc27"
+        },
+        "path": ".flamo/imports/assets/cabf715d6fdfc9f66f5ddb85a90005b9bec6add795802368221abe79b40f645b.png",
+        "mimeType": "image/png",
+        "byteLength": 989438,
+        "naturalSize": {
+          "width": 960,
+          "height": 640
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/watercolor-cliff-cover.png",
+          "fileName": "watercolor-cliff-cover.png"
+        }
+      },
+      {
+        "assetId": "c90d828ee77db28cd1630268a87fb19a55cd16e39e1bd1ea5560dc537b00cc1f",
+        "kind": "image",
+        "format": "png",
+        "hash": "c90d828ee77db28cd1630268a87fb19a55cd16e39e1bd1ea5560dc537b00cc1f",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "87b5212b55fc8efb91d1621b9e603bae1f15218e"
+        },
+        "path": ".flamo/imports/assets/c90d828ee77db28cd1630268a87fb19a55cd16e39e1bd1ea5560dc537b00cc1f.png",
+        "mimeType": "image/png",
+        "byteLength": 3110600,
+        "naturalSize": {
+          "width": 1920,
+          "height": 1080
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/watercolor-cliff-1080p.png",
+          "fileName": "watercolor-cliff-1080p.png"
+        }
+      },
+      {
+        "assetId": "83dd901f211db1f00b83fff63884131765567e5b0fe2cca7343f3d1cdc9f7254",
+        "kind": "image",
+        "format": "png",
+        "hash": "83dd901f211db1f00b83fff63884131765567e5b0fe2cca7343f3d1cdc9f7254",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "6033f9e2ed932b7c538c2e92c643b7e3f08698e2"
+        },
+        "path": ".flamo/imports/assets/83dd901f211db1f00b83fff63884131765567e5b0fe2cca7343f3d1cdc9f7254.png",
+        "mimeType": "image/png",
+        "byteLength": 3108188,
+        "naturalSize": {
+          "width": 1920,
+          "height": 1080
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/watercolor-cloudlight-cover.png",
+          "fileName": "watercolor-cloudlight-cover.png"
+        }
+      }
+    ],
+    "videos": [],
+    "fonts": []
+  },
+  "artifactRevision": "artifact-rev-1796336073814-889cc033",
+  "entrypoints": {
+    "artifact": "view/data/artifact.flamo.json"
+  },
+  "updatedAt": "2026-12-03T22:14:33.813Z"
+}

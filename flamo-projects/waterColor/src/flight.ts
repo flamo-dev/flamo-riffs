@@ -112,7 +112,10 @@ export default defineNodeScript({
      draw(0);
      const surface=ctx.scene.create('image',{name:'三维渡口 · 实时颜色缓冲',assetId:imageId,position:{x:0,y:0},size:{width,height},fit:'FILL',interactive:false});
      const stage=ctx.scene.get(ctx.nodeId);if(!stage)throw new Error('The watercolor world needs its stage');
-     stage.append(surface.id);ctx.dispose(()=>surface.remove());await ctx.scene.flush();if(closed)return;
+     // Keep authored overlays above the live scene and the editor cover below it.
+     const cover=stage.children.find(child=>child.name==='渡口 · 编辑器封面');
+     if(cover)cover.after(surface.id);else stage.prepend(surface.id);
+     ctx.dispose(()=>surface.remove());await ctx.scene.flush();if(closed)return;
      const canvas=ctx.instance.canvas??ctx.instance.target?.querySelector('canvas')??document.querySelector('canvas');
      if(!(canvas instanceof HTMLCanvasElement))throw new Error('The Flamo Preview canvas is unavailable');
      const controls=attachControls(canvas,visit,score,p=>ctx.camera.screenToWorld(p),trace);ctx.dispose(()=>controls.dispose());

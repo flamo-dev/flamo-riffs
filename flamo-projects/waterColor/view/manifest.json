@@ -112,14 +112,36 @@
           "projectRelativePath": "src/watercolor-cloudlight-cover.png",
           "fileName": "watercolor-cloudlight-cover.png"
         }
+      },
+      {
+        "assetId": "1ef8c187bc7b6f1087d8d616ca0c2349d251d869fdc489dc37d99015cf9a3e76",
+        "kind": "image",
+        "format": "png",
+        "hash": "1ef8c187bc7b6f1087d8d616ca0c2349d251d869fdc489dc37d99015cf9a3e76",
+        "hashAlgorithm": "sha256",
+        "adapterHashes": {
+          "figmaSha1": "e2f3f7cd6d2f6e5ffa6a92d1c6018dee0084e804"
+        },
+        "path": ".flamo/imports/assets/1ef8c187bc7b6f1087d8d616ca0c2349d251d869fdc489dc37d99015cf9a3e76.png",
+        "mimeType": "image/png",
+        "byteLength": 3620,
+        "naturalSize": {
+          "width": 210,
+          "height": 208
+        },
+        "source": {
+          "kind": "project-file",
+          "projectRelativePath": "src/flamo-logo.png",
+          "fileName": "flamo-logo.png"
+        }
       }
     ],
     "videos": [],
     "fonts": []
   },
-  "artifactRevision": "artifact-rev-1796336073814-889cc033",
+  "artifactRevision": "artifact-rev-1796338762752-ebe53c59",
   "entrypoints": {
     "artifact": "view/data/artifact.flamo.json"
   },
-  "updatedAt": "2026-12-03T22:14:33.813Z"
+  "updatedAt": "2026-12-03T22:59:22.752Z"
 }

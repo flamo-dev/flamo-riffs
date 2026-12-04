@@ -129,5 +129,29 @@
     "source": "html-examples/pipe/demo.js",
     "first": "const next = before.every(state => state.direction === 'forward') ? 'reverse' : 'forward';",
     "last": "if (readStates().some((state, index) => state.direction !== next || state.running !== before[index].running)) {"
+  },
+  "shumei": {
+    "title": "Coal Handling Monitor",
+    "usage": "宿主按批次给组件写点值，再同步插槽状态。drawing 避免重复进入。",
+    "api": [
+      "applyPointValues",
+      "flamo-ready",
+      "slots"
+    ],
+    "source": "html-examples/shumei/demo.js",
+    "first": "async function render() {",
+    "last": "drawing = false;"
+  },
+  "jianpan": {
+    "title": "Power Plant Monitor",
+    "usage": "组件就绪后写入导出属性，刷新插槽样式，兼容先就绪后绑定监听的情况。",
+    "api": [
+      "flamo-ready",
+      "slotStyles",
+      "Web Component"
+    ],
+    "source": "html-examples/jianpan/demo.js",
+    "first": "if (diagram.dataset.flamoState === 'ready') {",
+    "last": "if (diagram.dataset.flamoState === 'ready') prepareBoiler();"
   }
 }

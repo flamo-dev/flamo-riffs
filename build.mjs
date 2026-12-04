@@ -156,19 +156,9 @@ async function mountGallery(directory) {
   }
 }
 await mountGallery(out);
-const library = await buildOfficialLibrary(join(out, 'library'), { revision: catalog.revision });
+await buildOfficialLibrary(join(out, 'library'), { revision: catalog.revision });
 for (const file of ['index.html', 'browse.js']) {
   await cp(join(root, 'official-library', file), join(out, 'library', file));
-}
-const assetLink = href => '<a class="flamo-co-trigger" href="' + href + '" data-zh="官方资产库">Official assets</a> ';
-for (const file of ['index.html', 'home/index.html']) {
-  const target = join(out, file);
-  const html = await readFile(target, 'utf8');
-  await writeFile(target, html.replace('<a class="flamo-co-trigger"', assetLink('/riffs/library/') + '<a class="flamo-co-trigger"'));
-}
-for (const id of new Set(library.assets.flatMap(asset => asset.cases))) {
-  const target = join(out, id, 'index.html'), html = await readFile(target, 'utf8');
-  await writeFile(target, html.replace('<a class="flamo-co-trigger"', assetLink('/riffs/library/?case=' + encodeURIComponent(id)) + '<a class="flamo-co-trigger"'));
 }
 // The official site supplies its live navigation around these static page sections.
 for (const page of ['home', 'pipe']) {

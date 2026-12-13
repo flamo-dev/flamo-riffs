@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 3,
+  "runtimeVersion": "1.0.0",
+  "contractVersion": "semantic-v1",
+  "bundle": {
+    "path": ".flamo/runtime/index.es.js",
+    "sha256": "a44309a4cfc0e8b230cda9b01c04ef2f8c4a28e3a10e3a9a0d7b083b52a1a6a0"
+  },
+  "declarations": {
+    "path": "view/api/flamo-runtime.d.ts",
+    "sha256": "c3ebe20e8cd740325e7a2f4790db208e20ca70188f3afc0a90f1eadba583ff7f"
+  },
+  "manifests": {
+    "view/api/animation-p0.manifest.json": "d5bfe9228b25169eef3d2dfdada7ec9571b8a2606128a45d3e7235769f3bea3d",
+    "view/api/runtime-api.manifest.json": "987b1aa0ec237f266528658cbb3b65fe6179b2558ba2bac59e46a8b9d538af66",
+    "view/api/property-paths.manifest.json": "bf3df699987a710988ea11d54988787666fe12a2e9b65e4623b3c4ff2d6254b3",
+    "view/api/motion-channels.manifest.json": "5857311b412c59b7b1a3693b534d9bfe3e69e8a709eeed12fd47411cc8ab8c57",
+    "view/api/semantic-properties.manifest.json": "5285e5b18b3ceb584072813de48be4e279498286b17b9d318f228d340733be49",
+    "view/api/scene-api.manifest.json": "a845ee7b1d30be8eafa4d76953de2812b6e603df197cae69c27170564f1b03b4",
+    "view/api/primitive-types.manifest.json": "0074b9aa3d98a50ac740d9b129abffe474ac6163900ef0dd878a46fe6a4b8981",
+    "view/api/scene-mutations.manifest.json": "2ee564eae6816b22319df2031906ddf4b3de1362297baf9d98b15204c2865bbd",
+    "view/api/runtime-errors.manifest.json": "48b48a032dfa1159458853b1682db68351a9484887c188922338bd1e71321dbb",
+    "view/api/capabilities.manifest.json": "813f22b00f3f5fd037ae554146cb48529422ed043290917b0dbe5242804e05c0",
+    "view/api/variables.manifest.json": "55f84f46ae5707e594ec8e9b5ee95a86264b64803829467a5913d42b9e01547c"
+  },
+  "toolchain": {
+    "scripts/flamo-dev.mjs": "4600cd7992a37aa088b9678a437e6041547ba9fbab2d4f64e683a02036a4349c",
+    "scripts/flamo-verify.mjs": "52ca9e816fcea0364edb88d2415cf3d2e131f75a51051f9f78d34a8585515e76",
+    "scripts/flamo-build-component.mjs": "a5ff5665f570d034651e003719dc7061d97f1200e4d7791497ba9c45e518e99d",
+    ".flamo/preview/main.js": "d4ceb778e3a1ac1a9696c70d12648d095b2bab520707428a9e76f3df2c395e1b"
+  },
+  "buildReceipt": "c2c2418e2513c56bf6723d283a9b5d453c2deca4aa39d6da3772cc9b63e757f0"
+}

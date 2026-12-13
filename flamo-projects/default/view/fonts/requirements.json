@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "0.1",
+  "policy": "fail-required-allow-declared-fallback",
+  "artifactRevision": "artifact-rev-1796677135118-45f48ad1",
+  "fonts": [
+    {
+      "family": "Microsoft YaHei",
+      "style": "600",
+      "fallback": [],
+      "required": true,
+      "samples": [
+        "暂停"
+      ],
+      "scripts": [
+        "Han"
+      ]
+    }
+  ]
+}

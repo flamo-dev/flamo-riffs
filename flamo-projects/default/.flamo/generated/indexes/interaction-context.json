@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": "semantic-v1",
+  "projectId": "u_5ce5548fa8064d63_default",
+  "updatedAt": "2026-12-06T03:28:56.359Z",
+  "source": "view/data/artifact.flamo.json",
+  "semanticManifest": "view/api/semantic-properties.manifest.json",
+  "roles": {
+    "23:7": {
+      "nodeId": "23:7",
+      "name": "Pipe · Vector 4",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": 123.5,
+          "y": 60
+        },
+        "size": {
+          "width": 296,
+          "height": 320
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 123.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 60
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 123.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 60
+        },
+        "localBounds": {
+          "x": 123.5,
+          "y": 60,
+          "width": 296,
+          "height": 320,
+          "centerX": 271.5,
+          "centerY": 220
+        },
+        "worldBounds": {
+          "x": 123.5,
+          "y": 60,
+          "width": 296,
+          "height": 320,
+          "centerX": 271.5,
+          "centerY": 220
+        }
+      },
+      "layoutContext": {
+        "nodeId": "23:7",
+        "parentId": "57:2",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": 123.5,
+          "y": 60,
+          "width": 296,
+          "height": 320,
+          "centerX": 271.5,
+          "centerY": 220
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "23:10": {
+      "nodeId": "23:10",
+      "name": "Pipe · Vector 5",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": 633.5208740234375,
+          "y": 0
+        },
+        "size": {
+          "width": 296,
+          "height": 320
+        },
+        "scale": {
+          "x": 0.30725303292274475,
+          "y": 0.30725303292274475
+        },
+        "rotationDeg": 72.10623669373722,
+        "localTransform": {
+          "m00": 0.30725303292274475,
+          "m01": -0.9516278505325317,
+          "m02": 633.5208740234375,
+          "m10": 0.9516278505325317,
+          "m11": 0.30725303292274475,
+          "m12": 0
+        },
+        "worldTransform": {
+          "m00": 0.30725303292274475,
+          "m01": -0.9516278505325317,
+          "m02": 633.5208740234375,
+          "m10": 0.9516278505325317,
+          "m11": 0.30725303292274475,
+          "m12": 0
+        },
+        "localBounds": {
+          "x": 633.5208740234375,
+          "y": 0,
+          "width": 296,
+          "height": 320,
+          "centerX": 781.5208740234375,
+          "centerY": 160
+        },
+        "worldBounds": {
+          "x": 633.5208740234375,
+          "y": 0,
+          "width": 296,
+          "height": 320,
+          "centerX": 781.5208740234375,
+          "centerY": 160
+        }
+      },
+      "layoutContext": {
+        "nodeId": "23:10",
+        "parentId": "57:2",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": 633.5208740234375,
+          "y": 0,
+          "width": 296,
+          "height": 320,
+          "centerX": 781.5208740234375,
+          "centerY": 160
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "23:14": {
+      "nodeId": "23:14",
+      "name": "Pipe · Vector 6",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": 0,
+          "y": 499.549072265625
+        },
+        "size": {
+          "width": 296,
+          "height": 320
+        },
+        "scale": {
+          "x": 0.45524048805236816,
+          "y": 0.45524048805236816
+        },
+        "rotationDeg": -62.91959136154687,
+        "localTransform": {
+          "m00": 0.45524048805236816,
+          "m01": 0.8903685212135315,
+          "m02": 0,
+          "m10": -0.8903685212135315,
+          "m11": 0.45524048805236816,
+          "m12": 499.549072265625
+        },
+        "worldTransform": {
+          "m00": 0.45524048805236816,
+          "m01": 0.8903685212135315,
+          "m02": 0,
+          "m10": -0.8903685212135315,
+          "m11": 0.45524048805236816,
+          "m12": 499.549072265625
+        },
+        "localBounds": {
+          "x": 0,
+          "y": 499.549072265625,
+          "width": 296,
+          "height": 320,
+          "centerX": 148,
+          "centerY": 659.549072265625
+        },
+        "worldBounds": {
+          "x": 0,
+          "y": 499.549072265625,
+          "width": 296,
+          "height": 320,
+          "centerX": 148,
+          "centerY": 659.549072265625
+        }
+      },
+      "layoutContext": {
+        "nodeId": "23:14",
+        "parentId": "57:2",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": 0,
+          "y": 499.549072265625,
+          "width": 296,
+          "height": 320,
+          "centerX": 148,
+          "centerY": 659.549072265625
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "23:18": {
+      "nodeId": "23:18",
+      "name": "Pipe · Vector 7",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": 447,
+          "y": 415
+        },
+        "size": {
+          "width": 296,
+          "height": 320
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 447,
+          "m10": 0,
+          "m11": 1,
+          "m12": 415
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 447,
+          "m10": 0,
+          "m11": 1,
+          "m12": 415
+        },
+        "localBounds": {
+          "x": 447,
+          "y": 415,
+          "width": 296,
+          "height": 320,
+          "centerX": 595,
+          "centerY": 575
+        },
+        "worldBounds": {
+          "x": 447,
+          "y": 415,
+          "width": 296,
+          "height": 320,
+          "centerX": 595,
+          "centerY": 575
+        }
+      },
+      "layoutContext": {
+        "nodeId": "23:18",
+        "parentId": "57:2",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 296,
+          "height": 320
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": 447,
+          "y": 415,
+          "width": 296,
+          "height": 320,
+          "centerX": 595,
+          "centerY": 575
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "94:21": {
+      "nodeId": "94:21",
+      "name": "Pipe-4",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": 174,
+          "y": -295
+        },
+        "size": {
+          "width": 0,
+          "height": 693.5
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 174,
+          "m10": 0,
+          "m11": 1,
+          "m12": -295
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 174,
+          "m10": 0,
+          "m11": 1,
+          "m12": -295
+        },
+        "localBounds": {
+          "x": 174,
+          "y": -295,
+          "width": 0,
+          "height": 693.5,
+          "centerX": 174,
+          "centerY": 51.75
+        },
+        "worldBounds": {
+          "x": 174,
+          "y": -295,
+          "width": 0,
+          "height": 693.5,
+          "centerX": 174,
+          "centerY": 51.75
+        }
+      },
+      "layoutContext": {
+        "nodeId": "94:21",
+        "parentId": "0:1",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 693.5
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 693.5
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": 174,
+          "y": -295,
+          "width": 0,
+          "height": 693.5,
+          "centerX": 174,
+          "centerY": 51.75
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "10:11": {
+      "nodeId": "10:11",
+      "name": "Pipe-3",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": -1016,
+          "y": -633
+        },
+        "size": {
+          "width": 549.69140625,
+          "height": 305.1049499511719
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -1016,
+          "m10": 0,
+          "m11": 1,
+          "m12": -633
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -1016,
+          "m10": 0,
+          "m11": 1,
+          "m12": -633
+        },
+        "localBounds": {
+          "x": -1016,
+          "y": -633,
+          "width": 549.69140625,
+          "height": 305.1049499511719,
+          "centerX": -741.154296875,
+          "centerY": -480.44752502441406
+        },
+        "worldBounds": {
+          "x": -1016,
+          "y": -633,
+          "width": 549.69140625,
+          "height": 305.1049499511719,
+          "centerX": -741.154296875,
+          "centerY": -480.44752502441406
+        }
+      },
+      "layoutContext": {
+        "nodeId": "10:11",
+        "parentId": "0:1",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 549.69140625,
+          "height": 305.1049499511719
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 549.69140625,
+          "height": 305.1049499511719
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": -1016,
+          "y": -633,
+          "width": 549.69140625,
+          "height": 305.1049499511719,
+          "centerX": -741.154296875,
+          "centerY": -480.44752502441406
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "21:3": {
+      "nodeId": "21:3",
+      "name": "Pipe-2",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": -177,
+          "y": -1213.5
+        },
+        "size": {
+          "width": 552.5,
+          "height": 679.5
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -177,
+          "m10": 0,
+          "m11": 1,
+          "m12": -1213.5
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -177,
+          "m10": 0,
+          "m11": 1,
+          "m12": -1213.5
+        },
+        "localBounds": {
+          "x": -177,
+          "y": -1213.5,
+          "width": 552.5,
+          "height": 679.5,
+          "centerX": 99.25,
+          "centerY": -873.75
+        },
+        "worldBounds": {
+          "x": -177,
+          "y": -1213.5,
+          "width": 552.5,
+          "height": 679.5,
+          "centerX": 99.25,
+          "centerY": -873.75
+        }
+      },
+      "layoutContext": {
+        "nodeId": "21:3",
+        "parentId": "0:1",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 552.5,
+          "height": 679.5
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 552.5,
+          "height": 679.5
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": -177,
+          "y": -1213.5,
+          "width": 552.5,
+          "height": 679.5,
+          "centerX": 99.25,
+          "centerY": -873.75
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    },
+    "13:15": {
+      "nodeId": "13:15",
+      "name": "Pipe-1",
+      "role": "local",
+      "boundary": false,
+      "kind": "FRAME",
+      "geometry": {
+        "position": {
+          "x": -1036.9568176269531,
+          "y": -1228.6657104492188
+        },
+        "size": {
+          "width": 553.6417846679688,
+          "height": 444.06585693359375
+        },
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDeg": 0,
+        "localTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -1036.9568176269531,
+          "m10": 0,
+          "m11": 1,
+          "m12": -1228.6657104492188
+        },
+        "worldTransform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": -1036.9568176269531,
+          "m10": 0,
+          "m11": 1,
+          "m12": -1228.6657104492188
+        },
+        "localBounds": {
+          "x": -1036.9568176269531,
+          "y": -1228.6657104492188,
+          "width": 553.6417846679688,
+          "height": 444.06585693359375,
+          "centerX": -760.1359252929688,
+          "centerY": -1006.6327819824219
+        },
+        "worldBounds": {
+          "x": -1036.9568176269531,
+          "y": -1228.6657104492188,
+          "width": 553.6417846679688,
+          "height": 444.06585693359375,
+          "centerX": -760.1359252929688,
+          "centerY": -1006.6327819824219
+        }
+      },
+      "layoutContext": {
+        "nodeId": "13:15",
+        "parentId": "0:1",
+        "source": "design",
+        "participation": "free",
+        "owners": {
+          "x": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "y": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "width": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          },
+          "height": {
+            "owner": "input",
+            "reason": "Explicit geometry input"
+          }
+        },
+        "borderBox": {
+          "x": 0,
+          "y": 0,
+          "width": 553.6417846679688,
+          "height": 444.06585693359375
+        },
+        "contentBox": {
+          "x": 0,
+          "y": 0,
+          "width": 553.6417846679688,
+          "height": 444.06585693359375
+        },
+        "settings": {
+          "direction": "NONE",
+          "widthSizing": "FIXED",
+          "heightSizing": "FIXED",
+          "primaryAlign": "MIN",
+          "crossAlign": "MIN",
+          "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "borderInset": 0,
+          "positioning": "AUTO",
+          "grow": 0,
+          "alignSelf": "AUTO"
+        }
+      },
+      "interaction": {
+        "enabled": false,
+        "cursor": "default",
+        "zIndex": 0,
+        "hitBounds": {
+          "x": -1036.9568176269531,
+          "y": -1228.6657104492188,
+          "width": 553.6417846679688,
+          "height": 444.06585693359375,
+          "centerX": -760.1359252929688,
+          "centerY": -1006.6327819824219
+        },
+        "registeredEvents": []
+      },
+      "recommendedApis": [
+        "design",
+        "current",
+        "layout",
+        "setWidth",
+        "setHeight",
+        "setInteractive",
+        "setCursor",
+        "ctx.on",
+        "ctx.onNode",
+        "ctx.delegate",
+        "ctx.eventPoint"
+      ]
+    }
+  }
+}

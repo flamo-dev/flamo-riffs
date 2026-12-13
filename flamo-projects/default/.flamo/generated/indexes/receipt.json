@@ -1,0 +1,19 @@
+{
+  "kind": "flamo.derived-index-receipt",
+  "schemaVersion": 1,
+  "projectId": "u_5ce5548fa8064d63_default",
+  "source": "view/data/artifact.flamo.json",
+  "artifactRevision": "local-401413ae0acd2e7dda41",
+  "sourceSha256": "89b878cb7c870d5c9438440975a2c296c5bcb9bddfd4ea5dd758795ecaa4c606",
+  "files": {
+    ".flamo/generated/indexes/scene-map.json": "04a789bebc57dc41ae747f647caf9b556abc218ab3b1b14ae728cc638c2aec17",
+    ".flamo/generated/indexes/scene-map.md": "4e4c381117f2a2de962f5237753c039e93d46a1e3ddad02655f39435d95e49a6",
+    ".flamo/generated/indexes/interaction-context.json": "5b58a2028a8c9cb3a572536198e5c62a613e16da8971af8e7a591c700a5aa474"
+  },
+  "legacySyncedHashes": {
+    ".flamo/wiki/scene-map.json": "04a789bebc57dc41ae747f647caf9b556abc218ab3b1b14ae728cc638c2aec17",
+    ".flamo/wiki/scene-map.md": "4e4c381117f2a2de962f5237753c039e93d46a1e3ddad02655f39435d95e49a6",
+    "view/indexes/interaction-context.json": "5b58a2028a8c9cb3a572536198e5c62a613e16da8971af8e7a591c700a5aa474"
+  },
+  "legacyPreserved": []
+}

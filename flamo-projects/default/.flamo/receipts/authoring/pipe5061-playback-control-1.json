@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "flamo.artifact-authoring-receipt",
+  "clientMutationId": "pipe5061-playback-control-1",
+  "requestFingerprint": "8bf19440102361fc7ec98b5e56121db9627249666fd63f095f0a8befcf8bfffe",
+  "status": "applied",
+  "projectId": "42bda7fe-a159-4acd-b848-2cfd2da28554",
+  "artifactRevisionBefore": "artifact-rev-1796673191478-fc2gm7",
+  "artifactRevisionAfter": "artifact-rev-1796675849289-1ff0bf37",
+  "created": {
+    "button": "685471469:1",
+    "caption": "685471469:2"
+  },
+  "affectedNodeIds": [
+    "231:33",
+    "685471469:1",
+    "685471469:2"
+  ],
+  "operations": [
+    {
+      "index": 0,
+      "op": "create_node",
+      "status": "applied",
+      "nodeId": "685471469:1",
+      "createdNodeIds": [
+        "685471469:1"
+      ]
+    },
+    {
+      "index": 1,
+      "op": "mount_node",
+      "status": "applied",
+      "nodeId": "685471469:1"
+    },
+    {
+      "index": 2,
+      "op": "create_node",
+      "status": "applied",
+      "nodeId": "685471469:2",
+      "createdNodeIds": [
+        "685471469:2"
+      ]
+    },
+    {
+      "index": 3,
+      "op": "mount_node",
+      "status": "applied",
+      "nodeId": "685471469:2"
+    }
+  ],
+  "resources": [],
+  "warnings": [
+    {
+      "code": "pixel_evidence_unavailable",
+      "message": "Pixel-level visual evidence is unavailable in the structural critic."
+    },
+    {
+      "code": "font_probe_unavailable",
+      "message": "Runtime font availability was not probed."
+    }
+  ],
+  "evidence": {
+    "structural": "passed",
+    "criticScore": 0,
+    "newBlockingIssueCount": 0,
+    "pixel": "unavailable",
+    "fonts": "unavailable",
+    "reload": {
+      "status": "required",
+      "projectId": "42bda7fe-a159-4acd-b848-2cfd2da28554",
+      "artifactRevision": "artifact-rev-1796675849289-1ff0bf37"
+    }
+  },
+  "createdAt": "2026-12-07T20:37:29.289Z"
+}

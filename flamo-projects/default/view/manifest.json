@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "42bda7fe-a159-4acd-b848-2cfd2da28554",
+  "name": "zxhsure 默认项目",
+  "source": {
+    "kind": "figma",
+    "type": "figma",
+    "id": "WevWI06IDsZqwvy1OP7VBw",
+    "fileKey": "WevWI06IDsZqwvy1OP7VBw"
+  },
+  "createdAt": "2026-12-06T02:18:07.176Z",
+  "updatedAt": "2026-12-07T20:58:55.117Z",
+  "entrypoints": {
+    "aiEntry": "AGENTS.md",
+    "legacyAiEntry": "AI_ENTRY.md",
+    "claudeEntry": "CLAUDE.md",
+    "copilotInstructions": ".github/copilot-instructions.md",
+    "agentCore": ".agent/core.md",
+    "preview": "/projects/u_5ce5548fa8064d63_default/preview",
+    "debug": "/projects/u_5ce5548fa8064d63_default/debug",
+    "source": ".flamo/generated/interactions/index.js",
+    "runtimeTypes": "view/api/flamo-runtime.d.ts",
+    "runtimeApi": "view/api/runtime-api.manifest.json",
+    "propertyPaths": "view/api/property-paths.manifest.json",
+    "motionChannels": "view/api/motion-channels.manifest.json",
+    "sceneApi": "view/api/scene-api.manifest.json",
+    "primitiveTypes": "view/api/primitive-types.manifest.json",
+    "sceneMutations": "view/api/scene-mutations.manifest.json",
+    "runtimeErrors": "view/api/runtime-errors.manifest.json",
+    "capabilities": "view/api/capabilities.manifest.json",
+    "variables": "view/api/variables.manifest.json",
+    "flamoApiWiki": ".flamo/wiki/flamo-api.md",
+    "sceneMap": ".flamo/generated/indexes/scene-map.md",
+    "sceneMapJson": ".flamo/generated/indexes/scene-map.json",
+    "artifact": "view/data/artifact.flamo.json",
+    "components": "view/data/components.json",
+    "interactions": ".flamo/generated/interactions/index.js",
+    "bindings": "view/data/bindings.json",
+    "scripts": ".flamo/generated/interactions/scripts/",
+    "sourceScripts": "src/",
+    "plans": ".flamo/plans/",
+    "motions": ".flamo/motions/specs/",
+    "verification": ".flamo/reports/",
+    "latestVerification": ".flamo/reports/latest.json",
+    "interactionContext": ".flamo/generated/indexes/interaction-context.json",
+    "derivedIndexesReceipt": ".flamo/generated/indexes/receipt.json"
+  },
+  "assets": {
+    "images": [],
+    "videos": [],
+    "fonts": []
+  },
+  "sync": {
+    "protocolVersion": 1,
+    "revision": "codex_20261206032854_b3ba4dc44c01",
+    "updatedAt": "2026-12-06T03:28:54.296Z",
+    "serverOwnedRoots": [
+      "view/api",
+      "view/indexes",
+      "view/variables",
+      ".flamo/imports/assets",
+      ".flamo/imports/source",
+      ".flamo/imports/raw"
+    ],
+    "localOwnedRoots": [
+      "src",
+      ".flamo/wiki",
+      ".flamo/reports",
+      ".flamo/generated/interactions",
+      ".flamo/plans",
+      ".flamo/motions"
+    ],
+    "sharedLocalRoots": [
+      ".flamo/wiki"
+    ]
+  },
+  "lastPublishedAt": "2026-12-06T02:18:07.176Z",
+  "artifactRevision": "artifact-rev-1796677135118-45f48ad1",
+  "lastTaskId": "task_mcp_e22c4dde2415c8e49daffe37f77dcfcc6d61381e3bbd5c142f92c938fe1fa7d3"
+}

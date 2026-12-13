@@ -1,15 +1,15 @@
 import { language, text } from '../common/riffs-language.js';
-import { attachPipePreview } from './preview-viewport.js';
+import { attachPipePreview } from './preview-viewport.js?v=c1099bbb';
 
 // Exact behavior roots from the installed exports. These packages have no
 // element-level surface methods; the managed pipe scripts expose RuntimeNode
 // methods. Resolve within each element's own instance, never by global name.
 const components = {
-  '1': { nodes: ['13:15'], contract: 'sha256:569f9f8ff80050d0129b59adcc91635b69b5d3b6e9d31ec46df62323626fa03c' },
-  '2': { nodes: ['21:3'], contract: 'sha256:e1ccd6358dfdca6a857d12ea5696ce53c2f2edb174fcb8d9dfde11903a9fc263' },
-  '3': { nodes: ['10:11'], contract: 'sha256:b216118d3100de60d188b42d4f1d04ef2096d8036348887e8652461c19a7f815' },
-  '4': { nodes: ['94:21'], contract: 'sha256:35f73cadd61da17f49d4f7cbd7f47115589c8f7db18b94bca70b76aa15b3c471' },
-  group: { nodes: ['23:7', '23:10', '23:14', '23:18'], contract: 'sha256:28d7d4ea924aa9f3ed45223b5d13649e1d485ada56c4d6e217f1e91b9f7abad8' },
+  '1': { nodes: ['121:1'], contract: 'sha256:c8768f00327bcfa5c36d9c4d2e1c8395f4c0c85abbc24387218134310663007a' },
+  '2': { nodes: ['119:3'], contract: 'sha256:32c2dec15dc0dcbe7ec4a3a3c9569bac21cf0c8d3f179fcbaf868bfde85b5f4a' },
+  '3': { nodes: ['119:36'], contract: 'sha256:979976a70684a969ce5be7861232bda4b9e30ac2bd7d102560a32a427e85982d' },
+  '4': { nodes: ['148:1'], contract: 'sha256:87b93fdbc5d584144ffd5deb83a147d5f07c47668f8836728d59d66709f34eb3' },
+  group: { nodes: ['134:1', '135:469', '135:477', '135:485'], contract: 'sha256:16beee8b86221de0ab4f18c9e0f0fce8499b248b8e71da7d88154177b3ae8874' },
 };
 
 const cards = [...document.querySelectorAll('[data-pipe]')];
@@ -70,10 +70,22 @@ for (const card of cards) {
     });
   }
 
-  function render() {
-    const states = readStates();
+  function reverseFlow() {
+    const before = readStates();
+    const next = before.every(state => state.direction === 'forward') ? 'reverse' : 'forward';
+    handles.forEach((handle, index) => {
+      handle.call('setFlowState', { direction: next });
+      if (!before[index].running) handle.call('stopFlow');
+    });
+    const after = readStates();
+    if (after.some((state, index) => state.direction !== next || state.running !== before[index].running)) {
+      throw new Error('Pipe did not acknowledge direction change');
+    }
+    return after;
+  }
+
+  function render(states = readStates()) {
     const running = states.every(state => state.running);
-    const forward = states.every(state => state.direction === 'forward');
     const uniformDirection = states.every(state => state.direction === states[0].direction);
     card.dataset.running = String(running);
     card.dataset.direction = uniformDirection ? states[0].direction : 'mixed';
@@ -173,24 +185,17 @@ for (const card of cards) {
     busy = true;
     buttons.forEach(button => { button.disabled = true; });
     try {
-      const before = readStates();
       if (action === 'play') {
-        const method = before.every(state => state.running) ? 'stopFlow' : 'startFlow';
+        const method = readStates().every(state => state.running) ? 'stopFlow' : 'startFlow';
         handles.forEach(handle => handle.call(method));
-        if (readStates().some(state => state.running !== (method === 'startFlow'))) {
+        const after = readStates();
+        if (after.some(state => state.running !== (method === 'startFlow'))) {
           throw new Error('Pipe did not acknowledge playback change');
         }
+        render(after);
       } else {
-        const next = before.every(state => state.direction === 'forward') ? 'reverse' : 'forward';
-        handles.forEach((handle, index) => {
-          handle.call('setFlowState', { direction: next });
-          if (!before[index].running) handle.call('stopFlow');
-        });
-        if (readStates().some((state, index) => state.direction !== next || state.running !== before[index].running)) {
-          throw new Error('Pipe did not acknowledge direction change');
-        }
+        render(reverseFlow());
       }
-      render();
     } catch (error) { fail(error); }
     finally {
       busy = false;

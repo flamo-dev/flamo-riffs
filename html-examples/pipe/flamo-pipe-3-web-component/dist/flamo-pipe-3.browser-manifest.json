@@ -6,8 +6,8 @@
     "id": "component-flamo-pipe-3",
     "version": "0.1.0",
     "exportName": "Pipe3",
-    "artifactRevision": "local-acba125e3295f09be34a",
-    "artifactHash": "sha256:ffefa22231b2dee5464eb48e2f56af2cfa412de98f3a1f31cde3f48e51d26939",
+    "artifactRevision": "local-c1099bbb6a7255113d1f",
+    "artifactHash": "sha256:4f725642dacc7f755aca32272169d10e902d5e6e385b670a5f5e0edd4b0d7ffc",
     "runtimeAbi": "runtime-v1",
     "componentAbi": "sha256:61887a960f599e7f7d3c6d2afcb619575fcbf8181fcbcb289c62d15ce60fcc98"
   },
@@ -15,24 +15,24 @@
   "packageMode": "browser-esm",
   "entry": "https://components.invalid/flamo-pipe-3/dist/flamo-pipe-3.module.js",
   "resourceBase": "https://components.invalid/flamo-pipe-3/dist/",
-  "integrity": "sha256:f4a3fd74b1e4497a7d5ea3a8e9753e282477f6d9a5d7dc476c451f9d213f61dd",
+  "integrity": "sha256:c0a4af7941e5d32f7abbae2d7aa831f10c978b4c69afd1d5754b2a605c677ad2",
   "surfaceHash": "sha256:61887a960f599e7f7d3c6d2afcb619575fcbf8181fcbcb289c62d15ce60fcc98",
-  "compositionHash": "sha256:3e7a26334ec9c74c385b78349a1bbc209e1f19173a3b6cc8e55f932da6cc19f6",
+  "compositionHash": "sha256:f44669f7c4c1e289b0a2703d5f506f44bae28e9247bcfd6ca9339400e884d67c",
   "dependencies": [],
   "assets": [
     {
       "url": "https://components.invalid/flamo-pipe-3/dist/resources/artifact.json",
-      "integrity": "sha256:275f2f9921a1385a711bed6cf5f957b7ff647cb98c2369989dcd5ea9aa1feada",
+      "integrity": "sha256:fa36cf19c561927ada06ea399f544d79d7532d15783feee1b79a58bf5f98b6de",
       "type": "application/json"
     },
     {
       "url": "https://components.invalid/flamo-pipe-3/dist/component-resources.js",
-      "integrity": "sha256:d41cc0bdb89cdcd550613b63b43cba3f087c176c8ba5a5f91b357d65fafad730",
+      "integrity": "sha256:a6587f2c1d51a5560d1abb442883a99a9ef063d74e16b5e1350d8d33bfffd8fd",
       "type": "text/javascript"
     },
     {
-      "url": "https://components.invalid/flamo-pipe-3/dist/resources/58bb51b281254801491da21d323bddf01aa1fc5dff50c1321b55b44a29fa025c.bin",
-      "integrity": "sha256:58bb51b281254801491da21d323bddf01aa1fc5dff50c1321b55b44a29fa025c",
+      "url": "https://components.invalid/flamo-pipe-3/dist/resources/dddf43ebc2ca4864a38fce7b3d175aaf73d1d109f9f6384a74bf8bef9c272f8a.bin",
+      "integrity": "sha256:dddf43ebc2ca4864a38fce7b3d175aaf73d1d109f9f6384a74bf8bef9c272f8a",
       "type": "application/octet-stream"
     }
   ]

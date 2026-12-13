@@ -7,11 +7,11 @@
   <meta name="description" content="Control the flow and direction of four individual pipes and one connected network in Flamo Pipe Lab." data-zh-content="Flamo 管道交互演示：独立控制四种管道与组合管道的运行状态和流动方向。">
   <title data-zh="Flamo · 管道实验室">Flamo · Pipe Lab</title>
   <link rel="icon" type="image/png" href="../common/favicon.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=c1099bbb">
   <link rel="stylesheet" href="/common/riffs.css?v=5">
   <link rel="canonical" href="https://riffs.flamo.dev/pipe/">
   <script type="module" src="/common/riffs-shell.js?v=5"></script>
-  <script type="module" src="./demo.js?v=20261110-pipe4-acba125e"></script>
+  <script type="module" src="./demo.js?v=c1099bbb"></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,8 +27,8 @@
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">FLAMO STUDIO <span data-zh="管道组件演示">Pipe demo</span></p>
-        <h1 id="page-title" data-zh="让流动，">See the flow<span data-zh="清晰可见。"> in motion.</span></h1>
-        <p class="intro-copy" data-zh="从单条路径到组合管网，探索流动的每一种可能。" data-zh-next="点击卡片下方按钮，独立控制启停与方向。">Explore the flow through a single pipe or a connected network.<br class="mobile-break">Use the controls on each card to change its direction or pause it.</p>
+        <h1 id="page-title" data-zh="管道实验室">Pipe Lab</h1>
+        <p class="intro-copy" data-zh="暂停一条管道，切换流向，再让它从原处反向流动。">Pause a pipe, change its direction, then restart it to watch the flow retrace its path.</p>
       </div>
       <div class="overview" aria-label="Component status" data-zh-aria-label="组件运行概览">
         <div><strong>05</strong><span data-zh="交互组件">Interactive components</span></div>
@@ -41,7 +41,7 @@
       <div class="section-heading"><h2 data-zh="流动工作台">Flow workbench</h2><p><span class="tiny-dot"></span><span id="workspace-status" role="status" data-zh="正在准备组件">Preparing components</span></p></div>
       <div class="component-grid">
         <article class="pipe-card" data-pipe="1" aria-labelledby="pipe-title-1">
-          <header class="card-heading"><div><span class="card-number">01</span><h3 id="pipe-title-1" data-zh="管道一">Pipe 1</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
+          <header class="card-heading"><div><span class="card-number">01</span><h3 id="pipe-title-1" data-zh="弧形管道">Curved pipe</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
           <div class="stage">
             <span class="stage-caption">SINGLE PATH / 01</span>
             <flamo-pipe-1 data-flamo-component inert aria-busy="true" aria-label="Pipe 1 animated preview" data-zh-aria-label="管道一动态预览"></flamo-pipe-1>
@@ -53,7 +53,7 @@
         </article>
 
         <article class="pipe-card" data-pipe="2" aria-labelledby="pipe-title-2">
-          <header class="card-heading"><div><span class="card-number">02</span><h3 id="pipe-title-2" data-zh="管道二">Pipe 2</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
+          <header class="card-heading"><div><span class="card-number">02</span><h3 id="pipe-title-2" data-zh="星形管道">Star path</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
           <div class="stage">
             <span class="stage-caption">SINGLE PATH / 02</span>
             <flamo-pipe-2 data-flamo-component inert aria-busy="true" aria-label="Pipe 2 animated preview" data-zh-aria-label="管道二动态预览"></flamo-pipe-2>
@@ -65,7 +65,7 @@
         </article>
 
         <article class="pipe-card" data-pipe="3" aria-labelledby="pipe-title-3">
-          <header class="card-heading"><div><span class="card-number">03</span><h3 id="pipe-title-3" data-zh="管道三">Pipe 3</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
+          <header class="card-heading"><div><span class="card-number">03</span><h3 id="pipe-title-3" data-zh="回弯管道">Looping pipe</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
           <div class="stage">
             <span class="stage-caption">SINGLE PATH / 03</span>
             <flamo-pipe-3 data-flamo-component inert aria-busy="true" aria-label="Pipe 3 animated preview" data-zh-aria-label="管道三动态预览"></flamo-pipe-3>
@@ -77,7 +77,7 @@
         </article>
 
         <article class="pipe-card" data-pipe="4" aria-labelledby="pipe-title-4">
-          <header class="card-heading"><div><span class="card-number">04</span><h3 id="pipe-title-4" data-zh="管道四">Pipe 4</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
+          <header class="card-heading"><div><span class="card-number">04</span><h3 id="pipe-title-4" data-zh="彩色箭头">Flow arrows</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
           <div class="stage">
             <span class="stage-caption">SINGLE PATH / 04</span>
             <flamo-pipe-4 data-flamo-component inert aria-busy="true" aria-label="Pipe 4 animated preview" data-zh-aria-label="管道四动态预览"></flamo-pipe-4>
@@ -89,15 +89,14 @@
         </article>
 
         <article class="pipe-card group-card" data-pipe="group" aria-labelledby="pipe-title-group">
-          <header class="card-heading"><div><span class="card-number">05</span><h3 id="pipe-title-group" data-zh="组合管道">Pipe network</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
-          <div class="group-intro"><span class="group-badge">CONNECTED FLOW</span><p data-zh="多条路径，同步流动。">Multiple paths, one flow.</p><span data-zh="一组控制，联动整个管网。">One set of controls for the entire network.</span></div>
+          <header class="card-heading"><div><span class="card-number">05</span><h3 id="pipe-title-group" data-zh="四路管网">Four-way network</h3></div><span class="state-pill" data-state-label data-zh="加载中">Loading</span></header>
           <div class="stage">
             <span class="stage-caption">PIPE NETWORK / 05</span>
             <flamo-pipe-group data-flamo-component inert aria-busy="true" aria-label="Pipe network animated preview" data-zh-aria-label="组合管道动态预览"></flamo-pipe-group>
             <div class="loading-overlay" role="status"><span class="loading-indicator"></span><span data-loading-message data-zh="正在加载管网…">Loading pipe network…</span><button class="retry" hidden type="button" data-zh="刷新重试">Reload</button></div>
             <span class="stage-corner" aria-hidden="true">+</span>
           </div>
-          <div class="group-note" data-zh="组内管道同步启停与切换方向"><span class="tiny-dot"></span>Start, stop or reverse every pipe in the network together.</div>
+          <div class="group-note" data-zh="四条管道共用一组启停和换向按钮。"><span class="tiny-dot"></span>Pause or reverse all four paths together.</div>
           <footer class="card-footer"><code>flamo-pipe-group</code><div class="controls"><button type="button" data-action="play" disabled><svg class="icon"><use href="#icon-pause"/></svg><span data-zh="暂停">Pause</span></button><button type="button" data-action="direction" disabled><svg class="icon"><use href="#icon-forward"/></svg><span data-zh="正向">Forward</span></button></div></footer>
           <p class="card-error" role="alert" hidden></p>
         </article>

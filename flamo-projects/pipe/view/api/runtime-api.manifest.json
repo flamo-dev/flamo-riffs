@@ -2,6 +2,14 @@
   "version": "semantic-v1",
   "apis": [
     {
+      "name": "ctx.audio.create",
+      "signature": "ctx.audio.create({id, source, motion?: {frameId, startMs?, endMs?, mode?, finishAt?, resetMs?}}) -> ProjectAudioPlayer",
+      "constraints": [
+        "Use the assetId from register_asset kind audio (WAV/MP3/Ogg), a decoded AudioBuffer or a lazy synth returning one. prepare() decodes and returns duration in milliseconds. Call play() in the physical activation.",
+        "The audio device drives original Motion poses. mode loop or hold, finishAt audio-end or range-end. pause resumes from the saved time. stop and natural end reset time and the selected pose. inspect and subscribe expose transport state, starts, natural ends and analyser RMS before the device. Script unmount disposes playback."
+      ]
+    },
+    {
       "name": "validateAnimationAsset",
       "signature": "validateAnimationAsset(unknown) -> Array<{ code: string; path: string; message: string }>",
       "constraints": [
@@ -51,6 +59,15 @@
         "Time is milliseconds. A shared injected clock drives every track. prepare may decode asynchronously; commit must be synchronous and non-throwing, release reclaims staged values.",
         "All preparations must succeed before committing. Latest request wins; pause and dispose invalidate in-flight work. Seek does not replay historical events. Property ownership conflicts are rejected.",
         "Adapters must snapshot decoded color/matte pixels during prepare; do not commit live video aliases that can be changed by superseded decoders."
+      ]
+    },
+    {
+      "name": "createFigmaKeyframeTimelines",
+      "signature": "createFigmaKeyframeTimelines(selectedSceneNodes, fullSceneNodes, resolveTarget, clock?) -> { players, issues }",
+      "constraints": [
+        "Use original Figma scene ids to resolve targets in the mounted instance. The full scene supplies KEYFRAME_TRACK definitions stored outside the selected frame.",
+        "Each frame has its own AnimationTimeline in milliseconds. Seek to zero for the initial pose, play and tick to advance, pause to retain the pose, seek to zero to replay and dispose on teardown.",
+        "Supported native channels include 2D translation, rotation, scale, size, opacity and solid paint colors. Unsupported property bindings and missing tracks produce diagnostics."
       ]
     },
     {
@@ -114,6 +131,46 @@
         "Pointer capture, focus, gesture, input, composition, and clipboard families use the same canonical target chain and listener options as pointer and click events.",
         "HTML Surface input, composition, and clipboard events are bridged into the same NodeScriptEvent target projection."
       ]
+    },
+    {
+      "name": "ctx.figmaMotion",
+      "signature": "ctx.figmaMotion.subscribe(frameId, listener) -> unsubscribe; getState(frameId), play(frameId), playRange(frameId, startMs, endMs), pause(frameId), await seek(frameId, timeMs)",
+      "constraints": [
+          "Use playRange to start a forward or reverse authored interval in milliseconds. All channels share the design clock, pivots, units and layer offsets. To interrupt smoothly start at getState(frameId).timeMs. The promise resolves after starting; the endpoint is held. A new segment, pause or seek supersedes the previous segment.",
+          "Use the original frame ID. Each mounted instance owns its playback. subscribe immediately delivers { frameId, status, playbackKind, timeMs, durationMs } and reports subsequent transport transitions. Script disposal unsubscribes automatically. playbackKind is full for play and Preview playback, range for playRange, null before playback and after an explicit seek. Handle playing/full and ended/full to reconcile transient writes, pointer intent and the interaction phase.",
+        "Status is unavailable until an original Motion player attaches, ready at its first pose, playing, paused or ended. getState reads the last committed time in milliseconds, including during playback.",
+        "play restores the entire native pose and resumes, or replays from zero after completion. pause holds the last committed pose. seek pauses and applies the complete pose at a finite millisecond time clamped to the frame duration. A later transport command supersedes an outstanding seek. All three use the Preview controls' clock."
+      ]
+    },
+    {
+      "name": "ctx.figmaMotionTracks",
+      "signature": "ctx.figmaMotionTracks(sourceNodeId?) -> readonly FigmaMotionTrack[]",
+      "constraints": [
+        "Looks up supported native Figma Motion channels by original design node ID, including definitions stored on a hidden canvas. Defaults to the script's source node. Unknown or static nodes return an empty list.",
+        "Select a channel by field, such as MOTION_TRANSLATION_Y, during setup. sample(timeMs) returns scalar, XY or RGBA components in native units with the original easing. Times before startMs or after endMs hold the endpoint.",
+        "Sampling is read-only and independent of Preview playback. To retime a drop, sample at startMs + progress * (endMs - startMs)."
+      ]
+    },
+    {
+      "name": "ctx.eventDelta",
+      "aliases": ["coordinates", "coordinate", "drag delta", "dragDelta", "wheel delta", "坐标", "坐标系", "拖动位移"],
+      "signature": "ctx.eventDelta(dragOrWheelEvent, referenceNodeIdOrRole?) -> { x, y } | null",
+      "constraints": [
+        "Use a fixed reference such as the content parent. Drag is cumulative from pointer down. Wheel is one increment, normalized from pixels, lines or pages. Both return local design units, including camera and parent transforms.",
+        "ctx.on('drag', e => { const delta = ctx.eventDelta(e); if (delta) update(startY + delta.y); }); For wheel, use currentY - delta.y for conventional content scrolling.",
+        "For a point use ctx.eventPoint. For raw canvas-layout CSS points query camera. For a Motion gesture query timeAtValue and measure with project.previewDrag."
+      ]
+    },
+    {
+      "name": "ctx.camera",
+      "signature": "ctx.camera.get(), screenToWorld(point), worldToScreen(point), set(patch), panTo(point), zoomTo(zoom), fit(target), reset()",
+      "constraints": ["screenToWorld takes canvas-layout CSS pixels. For a routed event use ctx.eventPoint or ctx.eventDelta with a stable reference. Camera zoom and devicePixelRatio require no manual compensation."]
+    },
+    {
+      "name": "FigmaMotionTrack.timeAtValue",
+      "aliases": ["timeAtValue", "track.timeAtValue", "scrub"],
+      "signature": "track.timeAtValue(value, {axis?, startMs?, endMs?}?) -> number | null",
+      "constraints": ["axis is a zero-based channel component (Y = 1 on MOTION_TRANSLATION_XY). Time is milliseconds. A monotone interval can increase or decrease. Outside its value range the result is clamped. Specify an interval for a reversing track. Unreachable HOLD values, ambiguous intervals, and invalid inputs return null. For an attainable plateau the earliest time is used."]
     },
     {
       "name": "ctx.eventPoint",
@@ -469,6 +526,15 @@
       "signature": "ctx.instance.app.getResourcePool() -> GpuSurfacePool",
       "constraints": [
         "Borrow the host device and registry. Do not create a second device or destroy the pool."
+      ]
+    },
+    {
+      "name": "createScene3D",
+      "signature": "createScene3D(ctx, options, build) -> Scene3DHandle",
+      "constraints": [
+        "Use a named Runtime import. The build callback receives scene.kit, add, fit, orbit, pick, render and resize.",
+        "Ready resolves after the first 3D submission, GPU completion and IMAGE attachment. Host readiness is independent.",
+        "The optional scene implementation loads on demand. Resources and onUpdate belong to the script scope."
       ]
     },
     {

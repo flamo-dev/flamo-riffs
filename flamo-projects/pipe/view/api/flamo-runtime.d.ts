@@ -3600,6 +3600,10 @@ export interface GpuSurfacePool {
         generation: number;
     }>;
     imageRegistry: {
+        registerTransientCanvas?(id: string, canvas: OffscreenCanvas): {
+            commit(): number;
+            dispose(): void;
+        };
         borrowTexture(id: string, texture: GPUTexture): {
             dispose(): void;
         };
@@ -3666,6 +3670,164 @@ export declare class GpuSurface {
     private release;
     private fail;
     dispose(): void;
+}
+export type Point3D = [
+    number,
+    number,
+    number
+];
+export type UV3D = [
+    number,
+    number
+];
+export interface SceneGeometry {
+    /** Interleaved position.xyz, normal.xyz and uv.xy. */
+    vertices: Float32Array;
+    indices: Uint32Array;
+}
+export interface SceneTexture {
+    width: number;
+    height: number;
+    /** RGBA8, first row at v=0. */
+    pixels: Uint8Array;
+}
+export interface SceneMaterial {
+    color?: Point3D;
+    roughness?: number;
+    metalness?: number;
+    emission?: number;
+    opacity?: number;
+    cutoff?: number;
+    mode?: 'opaque' | 'leaf' | 'particle' | 'blend';
+    texture?: SceneTexture;
+}
+export interface ScenePlacement {
+    position?: Point3D;
+    /** XYZ Euler angles in radians. */
+    rotation?: Point3D;
+    scale?: Point3D;
+    color?: Point3D;
+    wind?: number;
+    phase?: number;
+}
+export interface SceneMesh {
+    id: string;
+    name?: string;
+    geometry: SceneGeometry;
+    material?: SceneMaterial;
+    instances?: ScenePlacement[];
+    castsShadow?: boolean;
+}
+export interface SceneLook {
+    background: Point3D;
+    light: Point3D;
+    ambient: number;
+    exposure: number;
+    wind: number;
+    groundY: number;
+    shadows: boolean;
+    fog: number;
+    focus: number;
+    aperture: number;
+    bloom: number;
+    quality: 'low' | 'high';
+}
+export interface SceneOptions extends Partial<SceneLook> {
+    width: number;
+    height: number;
+    backend?: 'auto' | 'webgpu' | 'webgl2';
+    animated?: boolean;
+}
+export interface SceneHit {
+    id: string;
+    name: string;
+    instance: number;
+    distance: number;
+}
+export interface SceneGeometryKit {
+    box(width?: number, height?: number, depth?: number): SceneGeometry;
+    tube(path: Point3D[], radius: number, sides?: number): SceneGeometry;
+    extrude(outline: UV3D[], depth: number): SceneGeometry;
+    merge(parts: SceneGeometry[]): SceneGeometry;
+    scatter(surface: SceneGeometry, count: number, seed: number): ScenePlacement[];
+    random(seed: number): () => number;
+    /** Embedded, uncompressed, static GLB 2.0. Reject external dependencies. */
+    glb(bytes: ArrayBuffer, materials?: Record<string, SceneMaterial>): Promise<SceneMesh[]>;
+}
+export interface ProceduralScene {
+    readonly kit: SceneGeometryKit;
+    readonly look: SceneLook;
+    readonly backend: 'webgpu' | 'webgl2';
+    readonly frames: number;
+    add(mesh: SceneMesh): void;
+    remove(id: string): void;
+    fit(padding?: number): void;
+    orbit(yawDelta: number, pitchDelta: number, zoomFactor?: number): void;
+    /** x/y normalized to the displayed image, origin top left. */
+    pick(x: number, y: number): SceneHit | null;
+    /** Update instance transforms after editing the placements of a mesh. */
+    updateInstances(id: string, instances: ScenePlacement[]): void;
+    render(timeSeconds?: number): void;
+    resize(width: number, height: number): Promise<void>;
+}
+export interface Scene3DContext {
+    nodeId: string;
+    instance: {
+        id: string;
+        canvas?: HTMLCanvasElement | null;
+        app: {
+            getResourcePool(): GpuSurfacePool;
+        };
+    };
+    scene: {
+        get(id: string): {
+            prepend(childId: string): unknown;
+        } | null;
+        create(kind: 'image', props: {
+            id: string;
+            name: string;
+            assetId: string;
+            position: {
+                x: number;
+                y: number;
+            };
+            size: {
+                width: number;
+                height: number;
+            };
+            fit: 'FILL';
+            interactive: boolean;
+        }): {
+            id: string;
+            remove(): void;
+        };
+        flush(): Promise<unknown>;
+    };
+    createGpuSurface(options: GpuSurfaceOptions): GpuSurface;
+    dispose(callback: () => void): void;
+    onUpdate(callback: (dt: number) => void): () => void;
+}
+export interface Scene3DHandle {
+    readonly ready: Promise<ProceduralScene>;
+    readonly status: 'loading' | 'ready' | 'error' | 'disposed';
+    readonly error?: string;
+    dispose(): void;
+}
+/** Load the optional renderer and attach a native IMAGE to the calling script root. */
+export declare function createScene3D(ctx: Scene3DContext, options: SceneOptions, build: (scene: ProceduralScene) => void | Promise<void>): Scene3DHandle;
+
+export interface ProjectAudioSnapshot {
+  id:string; status:'ready'|'starting'|'playing'|'paused'|'stopped'|'ended'|'error';
+  timeMs:number; durationMs:number|null; motionTimeMs:number|null; outputRms:number|null; starts:number; ends:number;
+}
+export interface ProjectAudioPlayer {
+  prepare():Promise<number>; play():Promise<void>; pause():void; stop():void;
+  inspect():ProjectAudioSnapshot; subscribe(fn:(state:ProjectAudioSnapshot)=>void):()=>void; dispose():void;
+}
+export interface ProjectAudioApi {
+  create(options:{id:string;source:string|AudioBuffer|(()=>AudioBuffer|Promise<AudioBuffer>);
+    motion?:{frameId:string;startMs?:number;endMs?:number;mode?:'loop'|'hold';finishAt?:'audio-end'|'range-end';resetMs?:number}
+  }):ProjectAudioPlayer;
 }
 
 export type FlamoVariableResolvedType =
@@ -3889,6 +4051,9 @@ export interface FlamoAppLike {
 }
 
 export interface FlamoInstanceLike {
+  readonly audio: ProjectAudioApi;
+  readonly figmaMotion: FigmaMotionPlaybackApi;
+  figmaMotionTracks(sourceNodeId: string): readonly FigmaMotionTrack[];
   id: string;
   app: FlamoAppLike;
   canvas?: HTMLCanvasElement;
@@ -4134,7 +4299,7 @@ export interface EntityHandle {
   layout(): NodeLayoutSnapshot | null;
   measureText(text: string): number;
   set(property: string, value: unknown): void;
-  setText(text: string, options?: { preserveStyle?: boolean; textData?: Record<string, unknown> }): void;
+  setText(text: string, options?: { preserveStyle?: boolean; textData?: Record<string, unknown> }): {limitations:string[]};
   setSize(width: number, height: number): void;
   setWidth(width: number): void;
   setHeight(height: number): void;
@@ -4420,7 +4585,7 @@ export interface FlamoClickEvent extends BaseFlamoEvent {
   detail: number;
 }
 export interface FlamoWheelEvent extends BaseFlamoEvent {
-  type: 'wheel'; deltaX: number; deltaY: number; deltaZ: number; deltaMode: number;
+  type: 'wheel'; deltaX: number; deltaY: number; deltaZ: number; deltaMode: number; isPinch?: boolean;
 }
 export interface FlamoKeyboardEvent extends BaseFlamoEvent {
   type: 'keydown' | 'keyup'; key: string; code: string; keyCode: number; repeat: boolean;
@@ -4567,7 +4732,36 @@ export interface NodeScriptTransformBatchReceipt {
   missing: readonly string[];
 }
 
+export interface FigmaMotionTrack {
+  readonly trackId: string;
+  readonly field: string;
+  readonly startMs: number;
+  readonly endMs: number;
+  sample(timeMs: number): readonly number[];
+  timeAtValue(value: number, options?: {axis?: number; startMs?: number; endMs?: number}): number | null;
+}
+
+export interface FigmaMotionPlaybackState {
+  readonly frameId: string;
+  readonly status: 'unavailable' | 'ready' | 'playing' | 'paused' | 'ended';
+    readonly playbackKind: 'full' | 'range' | null;
+  readonly timeMs: number;
+  readonly durationMs: number;
+}
+export interface FigmaMotionPlaybackApi {
+  getState(frameId: string): FigmaMotionPlaybackState;
+  subscribe(frameId: string, listener: (state: FigmaMotionPlaybackState) => void): () => void;
+  play(frameId: string): Promise<void>;
+  playRange(frameId: string, startMs: number, endMs: number): Promise<void>;
+  pause(frameId: string): void;
+  seek(frameId: string, timeMs: number): Promise<void>;
+}
+
 export interface NodeScriptContext {
+  readonly audio: ProjectAudioApi;
+  readonly figmaMotion: FigmaMotionPlaybackApi;
+  /** Read native Figma channels by design node ID; sample in milliseconds and native units. */
+  figmaMotionTracks(sourceNodeId?: string): readonly FigmaMotionTrack[];
   readonly instance: FlamoInstanceLike;
   readonly scene: SceneApi;
   readonly camera: CameraApi;
@@ -4620,6 +4814,7 @@ export interface NodeScriptContext {
   onActivate(ref: string | undefined, handler: (event: NodeScriptEventMap['click'] | NodeScriptEventMap['keydown']) => void, options?: NodeScriptActivationOptions): () => void;
   /** Prefer this over hard-coded parent/child offsets. Uses event.coordinates.world and the target's live transform. */
   eventPoint(event: BaseFlamoEvent, ref?: string): FlamoPoint2D | null;
+  eventDelta(event: FlamoDragEvent | FlamoWheelEvent, ref?: string): FlamoPoint2D | null;
   /** @deprecated Prefer mounted.children(ref). */
   mountedContent(ref: string): NodeScriptMountedContentSnapshot | null;
   trace(action: string, detail?: unknown): void;

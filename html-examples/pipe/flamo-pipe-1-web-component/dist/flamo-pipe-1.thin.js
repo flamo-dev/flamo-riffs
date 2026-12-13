@@ -19,11 +19,12 @@ export const flamoComponentManifest = {
   "className": "FlamoPipe1Element",
   "packageName": "@flamo-components/flamo-pipe-1",
   "name": "Pipe-1",
-  "generatedAt": "2026-11-17T09:06:27.118Z",
+  "generatedAt": "2026-12-13T03:37:24.098Z",
   "source": {
-    "kind": "local-fig",
-    "id": "e152e609-f128-4def-acb1-1a5b5ab0294a",
-    "name": "管道"
+    "kind": "figma",
+    "type": "figma",
+    "id": "208TMjxxIE52hhbBkBHu1j",
+    "fileKey": "208TMjxxIE52hhbBkBHu1j"
   },
   "entry": "dist/flamo-pipe-1.js",
   "types": "dist/flamo-pipe-1.d.ts",
@@ -44,7 +45,7 @@ export const flamoComponentManifest = {
   "slots": {},
   "startup": {
     "deferredPaintNodeIds": [
-      "13:17"
+      "121:4"
     ]
   },
   "documentation": {
@@ -52,26 +53,26 @@ export const flamoComponentManifest = {
     "interactions": "interactions.json",
     "guide": "INTERACTIONS.md",
     "api": "INTERACTION_API.md",
-    "integrity": "sha256:c750d50e4ad8c8257746f9aa1879212b3522306e0e2a22bd903b30a72d505ea3"
+    "integrity": "sha256:4e14a36452b52fee37bd41aedd72735f45837e654ee9e44501468c11a53fe320"
   },
   "integration": {
     "projectId": "1a28eef4-426b-4e03-aa13-72e744cd0c86",
-    "contractId": "sha256:569f9f8ff80050d0129b59adcc91635b69b5d3b6e9d31ec46df62323626fa03c",
-    "artifactRevision": "local-acba125e3295f09be34a"
+    "contractId": "sha256:c8768f00327bcfa5c36d9c4d2e1c8395f4c0c85abbc24387218134310663007a",
+    "artifactRevision": "local-c1099bbb6a7255113d1f"
   },
   "interactionTargets": {},
   "assets": [],
   "compiledResources": {
     "schema": "flamo.resources/2",
     "manifest": "dist/resources/artifact.json",
-    "integrity": "sha256:add09e8d657f19f55b6d0ce71a772015f2a70c13f6c757b11e6364219e195420",
+    "integrity": "sha256:4688b49114a217cad887aff233dbbb14bafc0b486cc865a718af8627bb632f3f",
     "report": {
       "compiler": "flamo.runtime-resources/1",
-      "revision": "local-acba125e3295f09be34a",
-      "manifestBytes": 8854,
-      "binaryBytes": 4632,
-      "blocks": 5,
-      "references": 6,
+      "revision": "local-c1099bbb6a7255113d1f",
+      "manifestBytes": 7106,
+      "binaryBytes": 104,
+      "blocks": 1,
+      "references": 3,
       "retained": [
         "selected dependency closure",
         "dynamic scripts and variables",
@@ -85,13 +86,13 @@ export const flamoComponentManifest = {
     "includeResources": false,
     "cdnBase": "http://localhost:8080/common/",
     "sharedResources": {
-      "runtime": "http://localhost:8080/common/flamo-runtime/index.es.js?v=e05cccaf4d1047c23416f98d46dbb5aaaddc1a4c3d01a8fafe61e6b623ee5ff4",
-      "viewport": "http://localhost:8080/common/component-viewport.js?v=8a9625e8b5d2fa2deb7a029f6c243937929a722f2a098a30bd3157466c5df6ae"
+      "runtime": "http://localhost:8080/common/flamo-runtime/index.es.js?v=f6aae555f2a9118c42ba5dff07904c6e6f588bd5a105f2a246fd38f74c5d0792",
+      "viewport": "http://localhost:8080/common/component-viewport.js?v=2422d4da6065ff4fedf2c98c0c721f0fb9cb6e546389c6a6448a00c0f7d6dd51"
     },
     "interactions": "local",
-    "boundaryNodeId": "13:15",
+    "boundaryNodeId": "121:1",
     "sourceArtifact": "view/data/artifact.flamo.json",
-    "artifactRevision": "local-acba125e3295f09be34a"
+    "artifactRevision": "local-c1099bbb6a7255113d1f"
   },
   "contract": {
     "components": [],
@@ -109,14 +110,14 @@ export const flamoComponentManifest = {
       "id": "component-flamo-pipe-1",
       "version": "0.1.0",
       "exportName": "Pipe1",
-      "artifactRevision": "local-acba125e3295f09be34a",
-      "artifactHash": "sha256:ffefa22231b2dee5464eb48e2f56af2cfa412de98f3a1f31cde3f48e51d26939",
+      "artifactRevision": "local-c1099bbb6a7255113d1f",
+      "artifactHash": "sha256:4f725642dacc7f755aca32272169d10e902d5e6e385b670a5f5e0edd4b0d7ffc",
       "runtimeAbi": "runtime-v1",
       "componentAbi": "sha256:61887a960f599e7f7d3c6d2afcb619575fcbf8181fcbcb289c62d15ce60fcc98"
     },
     "componentRef": "flamo://components/project.1a28eef4-426b-4e03-aa13-72e744cd0c86/component-flamo-pipe-1@0.1.0#Pipe1",
     "surfaceHash": "sha256:61887a960f599e7f7d3c6d2afcb619575fcbf8181fcbcb289c62d15ce60fcc98",
-    "compositionHash": "sha256:a23c602948e9dea4cceea296e057ea3ab3c641658099d3e26dd0d47f1af7ea18",
+    "compositionHash": "sha256:b2da80e33458cb8d7a7de90e41c5effbfce5ec54dbbfa25d55e16778a27af8fb",
     "runtimeAbi": "runtime-v1",
     "componentAbi": "sha256:61887a960f599e7f7d3c6d2afcb619575fcbf8181fcbcb289c62d15ce60fcc98"
   },
@@ -254,7 +255,7 @@ function propToAttribute(name) {
 }
 
 async function createArtifactForMount(signal) {
-  const artifactData = await loadPackagedArtifact(import.meta.url, "add09e8d657f19f55b6d0ce71a772015f2a70c13f6c757b11e6364219e195420", signal);
+  const artifactData = await loadPackagedArtifact(import.meta.url, "4688b49114a217cad887aff233dbbb14bafc0b486cc865a718af8627bb632f3f", signal);
   if (artifactData?.scene?.nodes) {
     const name = flamoComponentManifest.name;
     const boundaryNodeId = flamoComponentManifest.packaging.boundaryNodeId;
@@ -262,11 +263,11 @@ async function createArtifactForMount(signal) {
       exports: { [name]: { name, boundaryNodeId, surface: publicSurface,
         surfaceRef: { kind: 'nodeArtifact', nodeId: boundaryNodeId, path: 'surface' } } },
       metadata: { ...artifactData.metadata, mainExport: name } };
-    return materializeCurrentArtifactComponent(selected, name);
+    return { artifact: materializeCurrentArtifactComponent(selected, name), catalog: selected };
   }
   const boundaryNodeId = flamoComponentManifest.packaging?.boundaryNodeId ?? 'artifact:main';
   const exportName = flamoComponentManifest.name ?? 'FlamoComponent';
-  return {
+  return { artifact: {
     kind: 'flamo.artifact',
     schemaVersion: '0.1',
     scene: {
@@ -291,7 +292,7 @@ async function createArtifactForMount(signal) {
       },
     },
     metadata: { mainExport: exportName },
-  };
+  } };
 }
 
 function createFlamoApi(app) {
@@ -433,7 +434,7 @@ export class FlamoPipe1Element extends HTMLElement {
     const version = this._connectionVersion;
     this._resourceAbort = new AbortController();
     try {
-      FlamoConfig.setAssetBase(new URL('.', new URL("http://localhost:8080/common/flamo-runtime/index.es.js?v=e05cccaf4d1047c23416f98d46dbb5aaaddc1a4c3d01a8fafe61e6b623ee5ff4", import.meta.url)).href);
+      FlamoConfig.setAssetBase(new URL('.', new URL("http://localhost:8080/common/flamo-runtime/index.es.js?v=f6aae555f2a9118c42ba5dff07904c6e6f588bd5a105f2a246fd38f74c5d0792", import.meta.url)).href);
       // Pin CSS size before ECS observes the canvas. Its intrinsic bitmap size
       // must not feed back into CSS layout and grow by DPR on every frame.
       const viewport = this.shadowRoot.querySelector('.viewport');
@@ -444,7 +445,7 @@ export class FlamoPipe1Element extends HTMLElement {
       // in-flight promise; normal app creation still owns fallback/error handling.
       void this._resourcePool.getGpuResources().catch(() => {});
       registerPackagedAssets(this._resourcePool.imageRegistry);
-      const artifact = await createArtifactForMount(this._resourceAbort.signal);
+      const { artifact, catalog } = await createArtifactForMount(this._resourceAbort.signal);
       if (version !== this._connectionVersion || !this.isConnected) return;
       this.runtime ||= createFlamoRuntime({
         canvas: this.canvas,
@@ -474,6 +475,7 @@ export class FlamoPipe1Element extends HTMLElement {
         publicBridge.flush(this);
         this._disposeViewport?.();
         this._disposeViewport = attachComponentViewport(this, this.app, () => {
+          
           const root = this.instance.resolveNodeId(flamoComponentManifest.packaging.boundaryNodeId);
           return root ? this.app.getNodeProbeSnapshot(root)?.bounds : null;
         }, flamoComponentManifest.viewport);

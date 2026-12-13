@@ -94,8 +94,8 @@ Renaming slots or changing props/events is a contract change; review the manifes
 
 Deploy flamo-runtime/ and component-viewport.js from the separately downloaded public resource archive directly under http://localhost:8080/common/. No generated JavaScript edits are needed.
 
-Runtime: http://localhost:8080/common/flamo-runtime/index.es.js?v=e05cccaf4d1047c23416f98d46dbb5aaaddc1a4c3d01a8fafe61e6b623ee5ff4
-Viewport: http://localhost:8080/common/component-viewport.js?v=8a9625e8b5d2fa2deb7a029f6c243937929a722f2a098a30bd3157466c5df6ae
+Runtime: http://localhost:8080/common/flamo-runtime/index.es.js?v=f6aae555f2a9118c42ba5dff07904c6e6f588bd5a105f2a246fd38f74c5d0792
+Viewport: http://localhost:8080/common/component-viewport.js?v=2422d4da6065ff4fedf2c98c0c721f0fb9cb6e546389c6a6448a00c0f7d6dd51
 
 The interactions directory contains project scripts and stays local. Serve CDN JavaScript with a JavaScript MIME type and CORS. Keep the Runtime directory contents together and use a new version directory when updating a versioned deployment.
 

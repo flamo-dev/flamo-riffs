@@ -120,15 +120,16 @@
   },
   "pipe": {
     "title": "Pipe Lab",
-    "usage": "切换导出管道的流向时保留各管道的启停状态。",
+    "usage": "切换单管或四路管网的流向，并逐条核对暂停状态是否保持。",
     "api": [
       "handle.call",
+      "getFlowState",
       "setFlowState",
       "stopFlow"
     ],
     "source": "html-examples/pipe/demo.js",
-    "first": "const next = before.every(state => state.direction === 'forward') ? 'reverse' : 'forward';",
-    "last": "if (readStates().some((state, index) => state.direction !== next || state.running !== before[index].running)) {"
+    "first": "function reverseFlow() {",
+    "last": "return after;"
   },
   "shumei": {
     "title": "Coal Handling Monitor",

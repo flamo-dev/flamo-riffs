@@ -1,11 +1,11 @@
 // Requires Playwright. Optional PLAYWRIGHT_MODULE points to an existing install.
-// Start ../serve.mjs first, then run: node html-demos/pipe/verify.cjs
+// Start html-examples/serve.mjs first, then run: node html-examples/pipe/verify.cjs
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const output = path.join(__dirname, 'verification');
-const url = 'http://localhost:8080/pipe/';
+const url = process.env.PIPE_URL || 'http://localhost:8080/pipe/';
 const results = [];
 const keys = ['1', '2', '3', '4', 'group'];
 const selector = key => `[data-pipe="${key}"]`;
@@ -56,7 +56,7 @@ async function paintedMargins(page, key) {
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PIPE_BROWSER });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1050 }, deviceScaleFactor: 1 });
     const errors = [];
@@ -148,16 +148,26 @@ async function paintedMargins(page, key) {
       document.body.append(duplicate);
       await duplicate.ready;
     });
-    await page.waitForFunction(() => {
+    // Resolve the authored boundary in this instance. As in the host, wait
+    // for the managed flow script, which may mount after element.ready.
+    const arrowNode = pipe4Manifest.packaging.boundaryNodeId;
+    await page.waitForFunction(id => {
       const el = document.querySelector('#pipe4-isolation-probe');
-      return el.instance.scene.get(el.instance.root.id).call('getFlowState')?.ready;
-    });
+      try {
+        const state = el.instance.scene.get(id).call('getFlowState');
+        return state.ready !== false && !state.error && state.running && state.direction === 'forward';
+      }
+      catch (error) {
+        if (error.message.includes('unknown method "getFlowState"')) return false;
+        throw error;
+      }
+    }, arrowNode, { timeout: 10000 });
     await page.locator('[data-pipe="4"] [data-action="play"]').click();
     await page.locator('[data-pipe="4"] [data-action="direction"]').click();
-    check('Pipe 4 controls are isolated from another instance of the same export', await page.locator('#pipe4-isolation-probe').evaluate(el => {
-      const state = el.instance.scene.get(el.instance.root.id).call('getFlowState');
+    check('Pipe 4 controls are isolated from another instance of the same export', await page.locator('#pipe4-isolation-probe').evaluate((el, id) => {
+      const state = el.instance.scene.get(id).call('getFlowState');
       return state.running && state.direction === 'forward';
-    }));
+    }, arrowNode));
     await page.locator('#pipe4-isolation-probe').evaluate(el => el.remove());
     await page.locator('[data-pipe="4"] [data-action="direction"]').click();
     await page.locator('[data-pipe="4"] [data-action="play"]').click();

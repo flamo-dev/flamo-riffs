@@ -97,14 +97,14 @@
   },
   "masterwind": {
     "title": "MasterWind",
-    "usage": "每次更新按固定步长推进风场和角色，并绘制当前姿态。",
+    "usage": "按固定步长模拟风场和滑翔，用同一组相机参数同步缩放、旋转山景和角色，让斗篷、红绸和落叶跟随视角移动。",
     "api": [
       "ctx.onUpdate",
       "fixed timestep"
     ],
     "source": "flamo-projects/MasterWind/src/level.ts",
     "first": "ctx.onUpdate(dt=>{",
-    "last": "drawHills(s,elapsed,air.across,air.up);drawHero(s,elapsed);paint(s,elapsed);hud();sound.update(s,air,elapsed);"
+    "last": "drawHero(view,elapsed,orbit,zoom,ox,oy);paint(view,elapsed,zoom,ox,oy);hud();sound.update(s,air,elapsed);"
   },
   "saltline": {
     "title": "Saltline",

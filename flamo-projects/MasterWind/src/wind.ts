@@ -43,22 +43,33 @@ export function wind(x:number,y:number,t:number,seed:number){
 }
 export function newRun(seed=Math.floor(Math.random()*0x7fffffff)) {
   return {mode:'wait',seed,x:edge-14,y:ground(edge-14),vx:0,vy:0,ax:0,ay:0,
-    age:0,time:0,grip:0,pressure:0,load:0,pitch:0,pitchRate:0,landSpeed:0,beaconLitAt:-1};
+    age:0,time:0,jumpAt:-1,impactX:0,grip:0,pressure:0,load:0,pitch:0,pitchRate:0,landSpeed:0,beaconLitAt:-1};
 }
 export type Run=ReturnType<typeof newRun>;
-function enter(s:Run,mode:string){s.mode=mode;s.age=0;}
+function enter(s:Run,mode:string){
+  // The take-off pose continues across the automatic transition to glide.
+  if(mode==='jump')s.jumpAt=s.time;
+  if(mode==='land'||mode==='returned')s.impactX=s.x;
+  s.mode=mode;s.age=0;
+}
+function reset(s:Run){
+  // Refresh the wind and flight state without rewinding the landscape clock.
+  Object.assign(s,newRun(),{time:s.time});
+}
 export function act(s:Run) {
-  if(s.mode==='won'||s.mode==='lost'||s.mode==='returned'){
-    const time=s.time;Object.assign(s,newRun(),{time});return;
-  }
+  if(s.mode==='won'){reset(s);return;}
   if(s.mode==='wait'){
     const air=wind(s.x,s.y-55,s.time,s.seed);
     enter(s,'jump');s.vx=84+air.across*.50;s.vy=-287-clamp(air.up*.10,-26,52);
   }
-  else if(s.mode==='jump')enter(s,'glide');
 }
 export function step(s:Run,dt:number){
   s.time+=dt;s.age+=dt;
+  // Use simulation time so opening the project dialog pauses recovery too.
+  if(s.mode==='lost'||s.mode==='returned'){
+    if(s.age>=(s.mode==='lost'?1:.85))reset(s);
+    return;
+  }
   if(s.mode!=='jump'&&s.mode!=='glide')return;
   const air=wind(s.x,s.y-55,s.time,s.seed);
   const oldVx=s.vx,oldVy=s.vy;
@@ -94,6 +105,8 @@ export function step(s:Run,dt:number){
     s.landSpeed=s.vy;s.y=ground(s.x);s.beaconLitAt=s.time;enter(s,'land');return;
   }
   if(s.y>1130)enter(s,'lost');
+  // Finish the knee lift before the hands begin pulling the cape open.
+  if(s.mode==='jump'&&s.age>=.33)enter(s,'glide');
 }
 export function settle(s:Run,dt:number) {
   if(s.mode!=='land')return;

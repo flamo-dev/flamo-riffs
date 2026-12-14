@@ -13,7 +13,7 @@ export function reedMotion(){
     roots.forEach(({x,height,stiffness},i)=>{
       const q=clumps[i],air=wind(x*1920/1672,1080-height*.62*1080/941,s.time,s.seed);
       const speed=Math.hypot(air.across,.42*air.up),load=Math.tanh(speed/108);
-      const target=.28*Math.tanh(air.across/101);
+      const target=.31*Math.tanh(air.across/101)+.018*load*air.curl;
       // A damped stem drives a lighter, delayed plume. Fixed substeps keep
       // the spring stable when the renderer briefly drops frames.
       const steps=Math.max(1,Math.ceil(dt*90)),step=dt/steps;
@@ -53,7 +53,7 @@ fn reedOffset(p:vec2f)->vec2f{
  let tip=smoothstep(.32,.96,norm);
  let flex=smoothstep(2.,18.,h)*(.24+.76*smoothstep(0.,.68,norm));
  let ripple=sin(f.time*3.8+rootX*.031-h*.015)+.37*sin(f.time*5.1+p.x*.038);
- let theta=(mix(motion.x,motion.y,tip)+.015*motion.w*tip*ripple)*flex;
+ let theta=(mix(motion.x,motion.y,tip)+.023*motion.w*tip*ripple)*flex;
  let arm=p.x-rootX;
  let dx=h*sin(theta)+arm*(cos(theta)-1.);
  let dy=h*(1.-cos(theta))+arm*sin(theta)-.04*h*tip*motion.z;

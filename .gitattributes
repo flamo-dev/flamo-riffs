@@ -1,4 +1,5 @@
 # Preserve the offline page's embedded binary payload and original line endings.
+html-examples/MasterWind/MasterWind.html binary
 html-examples/glassFolder/index.html binary
 html-examples/electroWave/index.html binary
 html-examples/softScrollY/index.html binary
